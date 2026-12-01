@@ -37,8 +37,22 @@ Kuksa databroker were active.
 
 ## Licences
 
-The image bundles AGL's packages under their own terms: Apache-2.0 for AGL's applications, GPL-2.0 for the kernel,
-LGPL-3.0 for Qt, and others per package, as AGL's licence manifest lists. `part.yaml` names the main ones.
+The image bundles many packages under their own terms. AGL itemises them in the
+[`license.manifest`](https://download.automotivelinux.org/AGL/release/vimba/22.0.1/qemuarm64/deploy/licenses/qemuarm64/agl-ivi-demo-qt-qemuarm64-20261028160403/license.manifest)
+beside the build, and its `image_license.manifest` covers the kernel. Read on 2026-12-01, they list:
+
+| Component | Terms AGL lists |
+|---|---|
+| Linux kernel | GPL-2.0 with the Linux syscall note |
+| Home screen, launcher, `applaunchd`, Kuksa databroker and client | Apache-2.0 |
+| AGL compositor | MIT |
+| Qt | per module, with The Qt Company's commercial licence as the alternative. `qtbase`, `qtdeclarative` and `qtwayland` list GPL-3.0 with the Qt GPL exception, and a choice of LGPL-3.0, GPL-2.0 or GPL-3.0. `qtpositioning` and `qtshadertools` list no LGPL option |
+| `bash`, `coreutils`, `gdb`, `sed`, `grep` and others | GPL-3.0, alone or with other licences |
+| `ondemandnavi-config` | `Proprietary` |
+| `linux-firmware-ath9k`, `linux-firmware-ralink` | the firmware vendors' licences |
+
+`part.yaml` names the kernel's licence and points to the manifest for the rest. Check the manifest before
+redistributing the bundle `build.sh` writes.
 
 ## Build
 

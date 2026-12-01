@@ -8,6 +8,9 @@ All notable changes to this project will be documented in this file. Format foll
 
 ### Changed
 
+- Licence record corrected for `zone/agl/stack/ivi-demo-qt`: it named Apache-2.0, GPL-2.0 and LGPL-3.0 for the
+  whole image. `part.yaml`, its README and `NOTICE` now follow AGL's licence manifest, which also lists GPL-3.0
+  packages, Qt modules with no LGPL option, vendor firmware and one `Proprietary` package. Nothing is republished.
 - vxedge is described as a virtual vehicle with environmental parity, for packaged, measured SDV experiments;
   5G slicing is one family of its measured cases. `README.md` and the `CITATION.cff` title use the
   wording registered in `docs/FACTS.md` (`project.summary`, `project.description`). No identifier, API or
