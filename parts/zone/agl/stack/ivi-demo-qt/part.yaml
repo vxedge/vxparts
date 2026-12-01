@@ -3,7 +3,7 @@
 # Recipe-only: build.sh fetches AGL's own qemuarm64 build from its release server and verifies it
 # against SHA256SUMS. No AGL payload is republished by this project (see README).
 build: recipe
-license: Apache-2.0 AND GPL-2.0-only AND LGPL-3.0-only
+license: "GPL-2.0-only WITH Linux-syscall-note AND (AGL component terms, itemised in AGL's license.manifest)"
 annotations:
   backend: qemu-microvm
   arch: aarch64
