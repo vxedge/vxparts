@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file. Format foll
 
 ### Changed
 
+- `README.md`: most parts are public and pull anonymously; a part without a public package is built from its
+  recipe.
 - Licence record corrected for `zone/agl/stack/ivi-demo-qt`: it named Apache-2.0, GPL-2.0 and LGPL-3.0 for the
   whole image. `part.yaml`, its README and `NOTICE` now follow AGL's licence manifest, which also lists GPL-3.0
   packages, Qt modules with no LGPL option, vendor firmware and one `Proprietary` package. Nothing is republished.
