@@ -2,9 +2,10 @@
 # registry namespace (same thin-relabel pattern as hpc/ad/middleware/ros2-humble — no source
 # build, no vxedge-specific behavior change needed for a first pass).
 #
-# Upstream image 0.7.1 (verified 2026-11-03 from the image config, read with oras):
+# Upstream image 0.7.2 (verified 2026-12-06 from the image config, read with skopeo):
 # entrypoint /app/databroker, listens 0.0.0.0:55555 (gRPC), VSS metadata release 6.0 baked in
-# (KUKSA_DATABROKER_METADATA_FILE=vss_release_6.0.json). Feeds vxedge-core's
+# (KUKSA_DATABROKER_METADATA_FILE=vss_release_6.0.json). This release hardens JWT scope handling
+# and provider registration/actuation authorization. Feeds vxedge-core's
 # SignalBinding.vss schema hook — see this part's README.
 #
 # Run:    podman run --rm -p 55555:55555 <ref>
