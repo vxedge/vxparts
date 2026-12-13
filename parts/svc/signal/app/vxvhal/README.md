@@ -9,20 +9,25 @@ It is the payload of the cockpit gateway node in `vx-reference-sedan-03`. It is 
 
 ## What it packages
 
-`vxvhal` from the [vxvhal](https://github.com/vxedge/vxvhal) v0.1.1 release (commit `bee0ea6`), the static
+`vxvhal` from the [vxvhal](https://github.com/vxedge/vxvhal) v0.3.1 release (commit `462adb0`), the static
 x86_64 musl build, verified by `stage-release.sh` against the release tarball's sha256 (`part.yaml`) before
-it is packaged, and the release's default mapping (`PERF_VEHICLE_SPEED`, `ENGINE_RPM`, `PERF_ODOMETER`, `GEAR_SELECTION`) at
-`/etc/vxvhal/mapping.yaml`. The image is `FROM scratch`: the binary and the mapping only.
+it is packaged, and the release's default mapping at `/etc/vxvhal/mapping.yaml`: `PERF_VEHICLE_SPEED`,
+`ENGINE_RPM`, `PERF_ODOMETER` and `GEAR_SELECTION`, read-only, and `HVAC_TEMPERATURE_SET` for the driver seat,
+read and write. The image is `FROM scratch`: the binary and the mapping only.
 
 It listens on `0.0.0.0:9300` and reads the databroker at `127.0.0.1:55555`, so place the vehicle's signal
-plane on the node that runs it, as a gateway ECU hosts both, or set `VXVHAL_DATABROKER`. `VXVHAL_MAPPING`
-points at another mapping.
+plane on the node that runs it, as a gateway ECU hosts both, or set `KUKSA_ANDROID_VHAL_DATABROKER`.
+`KUKSA_ANDROID_VHAL_MAPPING` points at another mapping. Up to part 0.1.1 these settings were named `VXVHAL_*`;
+0.3.1 ignores the old names.
+
+The port has no TLS or authentication. Any peer that reaches it can read the mapped properties and, since the
+default mapping has a writable one, request the driver's temperature setpoint. Keep it on the vehicle's slice.
 
 ## Build and publish
 
 ```sh
 ./parts/svc/signal/app/vxvhal/stage-release.sh
-./scripts/publish/publish-container.sh parts/svc/signal/app/vxvhal 0.1.1
+./scripts/publish/publish-container.sh parts/svc/signal/app/vxvhal 0.3.1
 ```
 
 Bump the release, commit and checksum in `part.yaml` and `stage-release.sh` together when vxvhal moves.
