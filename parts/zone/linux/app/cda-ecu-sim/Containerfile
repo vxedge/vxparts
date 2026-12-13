@@ -1,0 +1,19 @@
+# zone/linux/app/cda-ecu-sim: the ECU simulator of Eclipse OpenSOVD's classic diagnostic adapter.
+# It answers UDS over DoIP for a set of simulated ECUs. Built from source, as upstream publishes no
+# image of it; the clone is checked against the commit S-CORE v1.0.0-pre builds its adapter from.
+ARG UPSTREAM
+FROM docker.io/library/gradle:8-jdk21@sha256:20fd0a1da95891709071c33a1c358568c11e589fa8d91642d6b1b21c86134c70 AS build
+RUN git init -q /src && cd /src \
+    && git fetch -q --depth 1 https://github.com/eclipse-opensovd/classic-diagnostic-adapter 14d785915032e4fffdd57918067ea02bf7b1e88f \
+    && git checkout -q FETCH_HEAD \
+    && test "$(git rev-parse HEAD)" = 14d785915032e4fffdd57918067ea02bf7b1e88f \
+    && cd testcontainer/ecu-sim && gradle build --no-daemon
+
+FROM ${UPSTREAM}
+RUN apt-get update && apt-get install -y --no-install-recommends iproute2 jq curl && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY --from=build --chmod=0755 /src/testcontainer/ecu-sim/docker/ipcli.sh /src/testcontainer/ecu-sim/docker/entrypoint.sh /app/
+COPY --from=build /src/testcontainer/ecu-sim/build/libs/ecu-sim-all.jar /app/ecu-sim-all.jar
+COPY --from=build /src/LICENSE /src/NOTICE /app/
+EXPOSE 13400/tcp 13400/udp 8181/tcp
+ENTRYPOINT ["/app/entrypoint.sh"]

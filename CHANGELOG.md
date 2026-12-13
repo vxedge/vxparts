@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file. Format foll
 
 ## [Unreleased]
 
+### Added
+
+- `hpc/ad/middleware/score-platform`: the Eclipse S-CORE v1.0.0-pre platform and showcases, from the official
+  release archives, with the OpenSOVD gateway and classic diagnostic adapter they carry.
+- `zone/linux/app/cda-ecu-sim`: OpenSOVD's ECU simulator (UDS over DoIP), from the commit S-CORE pins.
+
 ### Changed
 
 - `hpc/ad/app/executorch-perception` pins `filelock` 4.3.3 (it was 4.2.9), which has the fixes for 30 published
