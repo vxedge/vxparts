@@ -36,4 +36,5 @@ Bump the release, commit and checksum in `part.yaml` and `stage-release.sh` toge
 
 `0.1.0`: `sha256:313f44bd558be6783287f45fa45c2439d336951e2d65f4ca5c2df63ce6f85423`, 11 `org.vxedge.*` labels.
 `0.1.1`: `sha256:41ee94eaa596c59dafc3e934fe3014b0ee8af3084ac1fb4a94d02644b92c744e`, stops on SIGTERM.
+`0.3.1`: `sha256:805ff41909ad72ba7b3c60131b762b1ee545a9abd1e1eaa0b87f99401ae41f0f`, settings renamed to `KUKSA_ANDROID_VHAL_*`.
 A vehicle pins it by digest.

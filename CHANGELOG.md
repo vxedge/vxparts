@@ -11,7 +11,8 @@ All notable changes to this project will be documented in this file. Format foll
 - `svc/signal/app/vxvhal` packages the vxvhal 0.3.1 release (it was 0.1.1): a property mapped to several areas
   reaches AAOS as one configuration, and the default mapping adds the driver's temperature setpoint, read and
   write. **Breaking:** the image's settings are `KUKSA_ANDROID_VHAL_*`, as vxvhal renamed them in 0.3.0; the old
-  `VXVHAL_*` names are ignored.
+  `VXVHAL_*` names are ignored. Published as `ghcr.io/vxedge/parts/svc/signal/app/vxvhal:0.3.1`,
+  `sha256:805ff41909ad72ba7b3c60131b762b1ee545a9abd1e1eaa0b87f99401ae41f0f`.
 - `README.md`: most parts are public and pull anonymously; a part without a public package is built from its
   recipe.
 - Licence record corrected for `zone/agl/stack/ivi-demo-qt`: it named Apache-2.0, GPL-2.0 and LGPL-3.0 for the
