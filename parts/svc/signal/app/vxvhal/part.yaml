@@ -4,7 +4,7 @@ license: Apache-2.0
 annotations:
   role: vehicle-hal-server
   vxvhal-source-repo: https://github.com/vxedge/vxvhal
-  vxvhal-release: v0.1.1
-  vxvhal-source-commit: bee0ea60a06ac569d05925a8c58a620f176d0ff2
-  vxvhal-tarball-sha256: fd5d7076480f4cda4625c787b5960ee560f2a16f27861fd550f227723759a6e3
+  vxvhal-release: v0.3.1
+  vxvhal-source-commit: 462adb05a1b736b3b4e25b9efecc8c76975eb48d
+  vxvhal-tarball-sha256: 6f4fe402004d0962664a97389634d0baba70a3aa449e6aabf5587e052ebb52fa
   aosp-vhal-interface: android17-release
