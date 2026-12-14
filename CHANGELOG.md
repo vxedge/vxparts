@@ -13,6 +13,11 @@ All notable changes to this project will be documented in this file. Format foll
   write. **Breaking:** the image's settings are `KUKSA_ANDROID_VHAL_*`, as vxvhal renamed them in 0.3.0; the old
   `VXVHAL_*` names are ignored. Published as `ghcr.io/vxedge/parts/svc/signal/app/vxvhal:0.3.1`,
   `sha256:805ff41909ad72ba7b3c60131b762b1ee545a9abd1e1eaa0b87f99401ae41f0f`.
+- `svc/signal/app/kuksa-databroker` now pins Eclipse Kuksa Databroker 0.7.2 by its multi-architecture
+  OCI index digest (`sha256:27a134f15e3caf79156c72434123babb26e9b80bd5423434c85061d074f74658`), updates
+  its version metadata, and carries the upstream CycloneDX 1.4 SBOM (319 components). The vehicle manifests in
+  `vxperiments` pin the broker directly and stay on 0.7.1; the full `exp-015` campaign has not run on 0.7.2
+  (`vxperiments#105`).
 - `README.md`: most parts are public and pull anonymously; a part without a public package is built from its
   recipe.
 - Licence record corrected for `zone/agl/stack/ivi-demo-qt`: it named Apache-2.0, GPL-2.0 and LGPL-3.0 for the
