@@ -1,0 +1,7 @@
+# vxcangw: the CAN FD gateway vxedge starts on a zone controller, beside its payload, for each
+# entry of a vehicle's `gateways`. The same image runs a test ECU (`vxcangw echo`). Packaging-only:
+# stage-release.sh puts the vxagents release binary in bin/ first.
+ARG UPSTREAM
+FROM ${UPSTREAM}
+COPY bin/vxcangw /vxcangw
+ENTRYPOINT ["/vxcangw"]
