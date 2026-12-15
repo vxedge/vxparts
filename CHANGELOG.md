@@ -8,6 +8,9 @@ All notable changes to this project will be documented in this file. Format foll
 
 ### Changed
 
+- `hpc/ad/app/executorch-perception` pins `filelock` 4.3.3 (it was 4.2.9), which has the fixes for 30 published
+  advisories. No other package changes, and the exported models keep their sha256. Not published: 0.1.0 still
+  carries 4.2.9.
 - `svc/signal/app/vxvhal` packages the vxvhal 0.3.1 release (it was 0.1.1): a property mapped to several areas
   reaches AAOS as one configuration, and the default mapping adds the driver's temperature setpoint, read and
   write. **Breaking:** the image's settings are `KUKSA_ANDROID_VHAL_*`, as vxvhal renamed them in 0.3.0; the old

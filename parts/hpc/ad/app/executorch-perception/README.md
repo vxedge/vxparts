@@ -8,7 +8,8 @@ frame's inference latency and deadline misses on `/metrics`.
 - [ExecuTorch](https://github.com/pytorch/executorch) 1.6.0, commit `4776f71`, BSD-3-Clause, with
   its XNNPACK backend. It comes with PyTorch 2.15.0 and torchvision 0.29.2 from their published
   CPU wheels. Every Python package is pinned by hash in `requirements.txt`, compiled from
-  `requirements.in` with `uv pip compile --generate-hashes --exclude-newer 2026-11-06`.
+  `requirements.in` with `uv pip compile --generate-hashes --exclude-newer 2026-11-06
+  --exclude-newer-package filelock=2026-12-05`. `filelock` alone is newer, for its security fixes.
 - Two programs, exported at build time by `export.py` (this part's own code, Apache-2.0):
 
   | Model | Input | File | sha256 |
@@ -79,6 +80,8 @@ program's sha256.
 ## Published
 
 `ghcr.io/vxedge/parts/hpc/ad/app/executorch-perception:0.1.0`, `sha256:ab1ff2797076cc2b339b14492094c821affe73b9459acf4f8fa43a64e11e6f9d`.
+
+0.1.0 carries `filelock` 4.2.9. The recipe now pins 4.3.3, which no published image has yet.
 
 ## Build
 
