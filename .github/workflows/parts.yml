@@ -34,6 +34,7 @@ on:
           - parts/hpc/ad/middleware/score-com
           - parts/hpc/ad/app/executorch-perception
           - parts/agent/load/app/membw
+          - parts/zone/linux/middleware/vxcangw
       tag:
         description: 'SemVer tag to publish'
         required: true
@@ -125,6 +126,7 @@ jobs:
       - name: Build changed container parts (no push)
         env:
           VXPARTS_NO_PUSH: "1"
+          GH_TOKEN: ${{ github.token }}   # stage-release.sh downloads a release with gh
         run: |
           set -euo pipefail
           any=0
@@ -188,6 +190,20 @@ jobs:
       # no sbom.path, or no SBOM source on the runner, is skipped, as before.
       - name: SBOM for ${{ inputs.part }}
         run: ./scripts/sbom.sh "${{ inputs.part }}"
+
+      # A part that packages a release binary stages it first (stage-release.sh verifies the
+      # release tarball's sha256). Unlike the build check above, a failed stage fails the publish.
+      - name: Stage ${{ inputs.part }}
+        run: |
+          set -euo pipefail
+          for stage in "$PART"/stage-*.sh; do
+            [[ -e "$stage" ]] || continue
+            echo "== running $stage"
+            "$stage"
+          done
+        env:
+          PART: ${{ inputs.part }}
+          GH_TOKEN: ${{ github.token }}
 
       - name: Publish ${{ inputs.part }}
         run: ./scripts/publish/publish-container.sh "${{ inputs.part }}" "${{ inputs.tag }}"
