@@ -7,7 +7,7 @@ DBC messages its routes name as IEEE 1722 ACF-CAN over UDP. The same image runs 
 
 ## What it is
 
-- `vxcangw` from the [vxagents](https://github.com/vxedge/vxagents) v0.3.0 release, the x86_64 GNU
+- `vxcangw` from the [vxagents](https://github.com/vxedge/vxagents) v0.3.0 release (commit `b05bfa0`), the x86_64 GNU
   build, verified against the release tarball's sha256 before it is packaged.
 - On `debian:bookworm-slim`, pinned by digest: the release binary needs glibc.
 - Path: `/vxcangw`. Entrypoint `vxcangw`; vxedge gives the subcommand and its flags.

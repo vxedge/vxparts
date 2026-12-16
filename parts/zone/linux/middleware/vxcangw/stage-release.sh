@@ -3,9 +3,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 version=0.3.0
-# The release tarball's sha256, from its SHA256SUMS, set when v0.3.0 is released.
-want=
-[ -n "$want" ] || { echo "vxagents v$version is not released yet: set its tarball sha256 here" >&2; exit 1; }
+want=54b78a606a534164f627d19dd40ce9efa6e19ba5f15142bd82061658607229db
 tarball=vxagents-$version-x86_64-unknown-linux-gnu.tar.gz
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
