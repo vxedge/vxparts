@@ -83,6 +83,10 @@ All notable changes to this project will be documented in this file. Format foll
 
 ### Added
 
+- `zone/linux/middleware/vxcangw` (VXEXZ-ZLNX-M4X0): the CAN FD gateway vxedge starts on a zone controller for
+  each entry of a vehicle's `gateways`, and the test ECU `vxcangw echo`. Packages the vxagents v0.3.0 release;
+  `stage-release.sh` refuses to run until that release's sha256 is set. Not yet published.
+
 - `zone/agl/stack/ivi-demo-qt`: an Automotive Grade Linux 22.0.1 (Vimba) zone guest for arm64, AGL's own
   `agl-ivi-demo-qt` build for `qemuarm64`. Recipe-only: `build.sh` fetches the kernel and root filesystem from AGL's
   release server, checks them against `SHA256SUMS` and lays out a root-disk bundle for `backend: qemu-microvm`
