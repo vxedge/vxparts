@@ -80,6 +80,8 @@ All notable changes to this project will be documented in this file. Format foll
   `NOTICE` and part READMEs name only shipped guest images.
 - `zone/aaos/stack/cuttlefish-auto`: `attach.yaml` runs `sh start.sh`, `sh status.sh` and `sh stop.sh`, so the
   adapter starts after travelling in a package, which keeps no execute bit.
+- The publish workflow runs a part's `stage-*.sh` before it builds, and fails if staging fails, so a part that
+  packages a release binary, such as `zone/linux/middleware/vxcangw`, publishes from CI. `vxcangw` is on its list.
 
 ### Added
 
