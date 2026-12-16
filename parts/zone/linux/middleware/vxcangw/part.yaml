@@ -9,3 +9,5 @@ upstream:
 annotations:
   role: can-gateway
   vxagents-release: v0.3.0
+  vxagents-source-commit: b05bfa0a905d3ac9d88b514559c4d7e0796ba8f2
+  vxagents-tarball-sha256: 54b78a606a534164f627d19dd40ce9efa6e19ba5f15142bd82061658607229db
