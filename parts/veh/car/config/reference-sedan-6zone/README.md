@@ -30,6 +30,9 @@ evidence is `vxperiments` `results/reference-vehicle-2026-11-04`. It is a provis
 a measurement. The baseline that picks the guests (`parts.yaml`) lives with the vehicle in
 `vxperiments`, because its probe image is local to a host.
 
+The signal plane pins Kuksa Databroker 0.7.2. The published `0.1.0` artifact pins 0.7.1, which is the version
+the evidence above ran; the 0.7.2 document is validated, not yet published or run live.
+
 ```
 ../../../../../scripts/publish/publish-files.sh $PWD 0.1.0
 ```
