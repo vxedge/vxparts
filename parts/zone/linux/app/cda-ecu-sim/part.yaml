@@ -1,7 +1,7 @@
 # Identity (class/subtype/layer/name) comes from this file's own path, never restated here.
 #
 # Built from source: OpenSOVD publishes no image of its ECU simulator. The commit is the one S-CORE
-# v1.0.0-pre builds its classic diagnostic adapter from, so the simulator and the ECU databases in
+# 1.0.0 builds its classic diagnostic adapter from, so the simulator and the ECU databases in
 # hpc/ad/middleware/score-platform match.
 license: Apache-2.0
 upstream:

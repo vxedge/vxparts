@@ -6,7 +6,7 @@ several simulated ECUs that answer UDS over DoIP, for a diagnostic stack to talk
 
 ## What it is
 
-- Built from source at commit `14d7859`, the one S-CORE v1.0.0-pre builds its adapter from, so it
+- Built from source at commit `14d7859`, the one S-CORE 1.0.0 builds its adapter from, so it
   matches the ECU databases in `hpc/ad/middleware/score-platform`. Upstream publishes no image.
 - The build runs upstream's unit tests. Upstream's entry point and address script are unchanged.
 
@@ -26,7 +26,7 @@ several simulated ECUs that answer UDS over DoIP, for a diagnostic stack to talk
 DoIP is on port 13400, TCP and UDP. The control API is on TCP 8181. The network must not translate
 the DoIP broadcast: see `score-platform`'s README.
 
-## Verified 2026-12-12
+## Verified 2026-12-23, with S-CORE 1.0.0
 
 With `score-platform`'s adapter: found by DoIP broadcast, variant detected, and its VIN, live data
 and faults read over SOVD.

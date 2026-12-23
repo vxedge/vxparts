@@ -1,6 +1,6 @@
 # zone/linux/app/cda-ecu-sim: the ECU simulator of Eclipse OpenSOVD's classic diagnostic adapter.
 # It answers UDS over DoIP for a set of simulated ECUs. Built from source, as upstream publishes no
-# image of it; the clone is checked against the commit S-CORE v1.0.0-pre builds its adapter from.
+# image of it; the clone is checked against the commit S-CORE 1.0.0 builds its adapter from.
 ARG UPSTREAM
 FROM docker.io/library/gradle:8-jdk21@sha256:20fd0a1da95891709071c33a1c358568c11e589fa8d91642d6b1b21c86134c70 AS build
 RUN git init -q /src && cd /src \

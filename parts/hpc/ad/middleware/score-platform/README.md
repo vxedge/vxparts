@@ -7,7 +7,7 @@ adapter, with S-CORE's own showcases to check them.
 ## What it is
 
 - The two Linux x86_64 archives of the
-  [S-CORE v1.0.0-pre](https://github.com/eclipse-score/reference_integration/releases/tag/v1.0.0-pre)
+  [S-CORE 1.0.0](https://github.com/eclipse-score/reference_integration/releases/tag/v1.0.0)
   release, unpacked unmodified onto the Debian 12 base that S-CORE's CI also runs them on. Each
   download is checked against a sha256 in the Containerfile. Nothing is compiled.
 - Platform and showcases are separate image layers, as in upstream's image model: the showcases
@@ -16,7 +16,6 @@ adapter, with S-CORE's own showcases to check them.
 
 ## What it is not
 
-- Not a production release. v1.0.0-pre is a pre-release; the part moves to 1.0.0 when it is out.
 - Not a measure of S-CORE on target hardware or a real-time kernel. In a container without extra
   privileges its daemons also log `Setting PCP Priority: ... Invalid argument`, and go on.
 - x86_64 only. Upstream also releases aarch64 archives; this part does not use them yet.
@@ -35,9 +34,9 @@ request then comes from the bridge's own address, the ECUs answer there, and the
 An `--internal` network with a default route added works. `zone/linux/app/cda-ecu-sim` is an ECU
 for it to find.
 
-## Verified 2026-12-12
+## Verified 2026-12-23, on S-CORE 1.0.0
 
-- `score-run check`: 28 of 28 showcases pass, rootless, with no added capability.
+- `score-run check`: 29 of 29 showcases pass, rootless, with no added capability.
 - `score-run diagnostics` with `cda-ecu-sim`: SOVD requests read the VIN, live data and the fault
   memory of a simulated ECU, through the gateway, the adapter, DoIP and UDS.
 

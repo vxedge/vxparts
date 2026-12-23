@@ -8,7 +8,7 @@ All notable changes to this project will be documented in this file. Format foll
 
 ### Added
 
-- `hpc/ad/middleware/score-platform`: the Eclipse S-CORE v1.0.0-pre platform and showcases, from the official
+- `hpc/ad/middleware/score-platform`: the Eclipse S-CORE 1.0.0 platform and showcases, from the official
   release archives, with the OpenSOVD gateway and classic diagnostic adapter they carry.
 - `zone/linux/app/cda-ecu-sim`: OpenSOVD's ECU simulator (UDS over DoIP), from the commit S-CORE pins.
 
