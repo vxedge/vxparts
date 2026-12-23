@@ -42,10 +42,26 @@ for it to find.
 
 ## Licences
 
-S-CORE is Apache-2.0. Its binaries link third-party packages under other terms: upstream's SPDX
-SBOM is in the image at `/usr/share/doc/score/sbom.spdx.json`, beside `LICENSE` and `NOTICE`. It
-lists 422 packages, 19 of them with no licence stated (`NOASSERTION`) and one under MPL-2.0. Review
-those before this part is published.
+Reviewed 2026-12-23, on S-CORE 1.0.0. **Do not publish this image as it is.** The recipe can be
+published: S-CORE distributes the binaries, and the recipe only fetches them.
+
+- **LGPL code is linked in.** 14 executables contain a static copy of `libacl` 2.3.1
+  (LGPL-2.1-or-later), among them the launch manager and the config, crypto and platform info
+  daemons. Distributing them needs the licence text, a notice, and what a recipient needs to relink
+  with a changed `libacl`. The release archives bring none of these.
+- **Upstream's SBOM is not a complete licence record.** It gives 200 packages S-CORE's default,
+  Apache-2.0, because it found no licence. `libacl` is one of them; at least 57 others are MIT, ISC,
+  BSD-3-Clause or Zlib only. It also leaves out the diagnostic adapter's own dependencies: of 209
+  crates found in that binary, 112 are not listed at that version.
+- **Notices are missing.** MIT, BSD and ISC ask for their notices to go with the binaries. The image
+  has only S-CORE's `LICENSE` and `NOTICE`, and the SBOM.
+- **No other copyleft was found.** The 19 packages with no licence stated are one iceoryx2 fork, MIT
+  OR Apache-2.0. The one MPL-2.0 package, `option-ext`, left no symbols in any binary. Every crate
+  checked against its own source package has permissive terms.
+
+Upstream works on both: [baselibs#515](https://github.com/eclipse-score/baselibs/pull/515) links
+`libacl` dynamically on Linux, and [sbom-tool#46](https://github.com/eclipse-score/sbom-tool/issues/46)
+is the wrong default licence. The SBOM is in the image at `/usr/share/doc/score/sbom.spdx.json`.
 
 ## Build
 
@@ -53,4 +69,4 @@ those before this part is published.
 VXPARTS_NO_PUSH=1 ./scripts/publish/publish-container.sh parts/hpc/ad/middleware/score-platform 0.1.0
 ```
 
-Not published yet.
+Not published: see Licences.

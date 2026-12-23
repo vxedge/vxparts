@@ -3,7 +3,8 @@
 # Eclipse S-CORE publishes its platform and showcases as release archives, not as a container image.
 # This part unpacks the two Linux x86_64 archives of one release, unmodified, onto the Debian 12
 # base that S-CORE's own CI runs them on. Nothing is compiled here.
-license: Apache-2.0
+# The main terms; libacl is linked in statically. The README itemises the rest.
+license: Apache-2.0 AND LGPL-2.1-or-later
 upstream:
   ref: docker.io/library/debian:12-slim
   digest: sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f
