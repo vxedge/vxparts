@@ -33,7 +33,8 @@ published OCI artifact as org.vxedge.license. Notable upstream licences:
   - CARLA — MIT; CARLA assets — CC-BY-4.0; Unreal Engine — Epic's EULA
   - SONiC — Apache-2.0 plus third-party terms per sonic-net/sonic-buildimage
   - Autoware, ROS 2, Eclipse Kuksa — Apache-2.0
-  - Eclipse S-CORE, Eclipse OpenSOVD — Apache-2.0 (S-CORE's release binaries, with its SPDX SBOM in the image;
+  - Eclipse S-CORE, Eclipse OpenSOVD — Apache-2.0 (S-CORE's release binaries link libacl,
+    LGPL-2.1-or-later, statically: see the part's README;
     OpenSOVD's ECU simulator bundles its Java dependencies under their own terms)
   - PyTorch, torchvision, ExecuTorch — BSD-3-Clause (their published CPU wheels, pinned by hash;
     each wheel carries its own third-party notices)
