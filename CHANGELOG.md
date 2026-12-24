@@ -11,6 +11,8 @@ All notable changes to this project will be documented in this file. Format foll
 - `hpc/ad/middleware/score-platform`: the Eclipse S-CORE 1.0.0 platform and showcases, from the official
   release archives, with the OpenSOVD gateway and classic diagnostic adapter they carry.
 - `zone/linux/app/cda-ecu-sim`: OpenSOVD's ECU simulator (UDS over DoIP), from the commit S-CORE pins.
+- `svc/signal/app/kuksa-score-bridge`, recipe only: KUKSA Databroker 0.7.2 with its S-CORE `mw::com` provider, and an
+  S-CORE cabin app that publishes speed and owns the driver's temperature setpoint.
 
 ### Changed
 
@@ -33,6 +35,8 @@ All notable changes to this project will be documented in this file. Format foll
   upstream's bugfix release, which lists security fixes whose details are still under embargo. The CMSIS modules
   and the SDK are unchanged. Not published: the published images still have v4.5.0.
 - The publish workflow lists `vxprobe`, `vxtraffic` and `vxota`. Publishing stays manual.
+- `zone/aaos/stack/cuttlefish-auto` is verified on `cuttlefish-base` 1.60.2. `stop.sh` names the guest's group to `cvd`,
+  which refuses to choose when the host knows several; before, the guest stayed up. It now needs `python3`.
 - `hpc/ad/app/executorch-perception` pins `filelock` 4.3.3 (it was 4.2.9), which has the fixes for 30 published
   advisories. No other package changes, and the exported models keep their sha256. Not published: 0.1.0 still
   carries 4.2.9.

@@ -1,0 +1,977 @@
+diff --git a/mw_com_provider/generated/mw_com_provider_config.json b/mw_com_provider/generated/mw_com_provider_config.json
+index 46b1249..ab49a68 100644
+--- a/mw_com_provider/generated/mw_com_provider_config.json
++++ b/mw_com_provider/generated/mw_com_provider_config.json
+@@ -1,58 +1,92 @@
+-{
+-  "mappings": [
+-    {
+-      "cycle_time_ms": 100,
+-      "datatype": "double",
+-      "direction": "datapoint",
+-      "field": "value",
+-      "instance": "front_vehicle",
+-      "max": 300,
+-      "member": "speed",
+-      "min": 0,
+-      "offset": 0,
+-      "required_quality": "valid",
+-      "scale": 3.6,
+-      "service": "VehicleDynamicsService",
+-      "signal_id": 42,
+-      "unit": "km/h",
+-      "vss_path": "Vehicle.Speed"
+-    },
+-    {
+-      "cycle_time_ms": 100,
+-      "datatype": "double",
+-      "direction": "actuator",
+-      "field": "value",
+-      "instance": "front_vehicle_actuator",
+-      "max": 180,
+-      "member": "target_speed",
+-      "min": 0,
+-      "offset": 0,
+-      "required_quality": "valid",
+-      "scale": 1,
+-      "service": "VehicleDynamicsService",
+-      "signal_id": 43,
+-      "unit": "km/h",
+-      "vss_path": "Vehicle.ADAS.CruiseControl.TargetSpeed"
+-    },
+-    {
+-      "cycle_time_ms": 250,
+-      "datatype": "bool",
+-      "direction": "datapoint",
+-      "field": "value",
+-      "instance": "front_vehicle",
+-      "max": null,
+-      "member": "cruise_control_enabled",
+-      "min": null,
+-      "offset": 0,
+-      "required_quality": "valid",
+-      "scale": 1,
+-      "service": "VehicleDynamicsService",
+-      "signal_id": 44,
+-      "unit": null,
+-      "vss_path": "Vehicle.ADAS.CruiseControl.IsEnabled"
+-    }
+-  ],
+-  "provider_name": "mw_com_provider",
+-  "queue_capacity": 256,
+-  "stale_after_ms": 1000
+-}
++{
++  "provider_name": "mw_com_provider",
++  "queue_capacity": 256,
++  "stale_after_ms": 1000,
++  "mappings": [
++    {
++      "signal_id": 42,
++      "vss_path": "Vehicle.Speed",
++      "datatype": "double",
++      "service": "VehicleDynamicsService",
++      "instance": "front_vehicle",
++      "member": "speed",
++      "field": "value",
++      "unit": "km/h",
++      "scale": 3.6,
++      "offset": 0,
++      "min": 0,
++      "max": 300,
++      "required_quality": "valid",
++      "direction": "datapoint",
++      "cycle_time_ms": 100
++    },
++    {
++      "signal_id": 43,
++      "vss_path": "Vehicle.ADAS.CruiseControl.TargetSpeed",
++      "datatype": "double",
++      "service": "VehicleDynamicsService",
++      "instance": "front_vehicle_actuator",
++      "member": "target_speed",
++      "field": "value",
++      "unit": "km/h",
++      "scale": 1,
++      "offset": 0,
++      "min": 0,
++      "max": 180,
++      "required_quality": "valid",
++      "direction": "actuator",
++      "cycle_time_ms": 100
++    },
++    {
++      "signal_id": 44,
++      "vss_path": "Vehicle.ADAS.CruiseControl.IsEnabled",
++      "datatype": "bool",
++      "service": "VehicleDynamicsService",
++      "instance": "front_vehicle",
++      "member": "cruise_control_enabled",
++      "field": "value",
++      "unit": null,
++      "scale": 1.0,
++      "offset": 0.0,
++      "min": null,
++      "max": null,
++      "required_quality": "valid",
++      "direction": "datapoint",
++      "cycle_time_ms": 250
++    },
++    {
++      "signal_id": 45,
++      "vss_path": "Vehicle.Cabin.HVAC.Station.Row1.Driver.Temperature",
++      "datatype": "float",
++      "service": "CabinClimateService",
++      "instance": "cabin_climate_actuator",
++      "member": "driver_temperature_target",
++      "field": "value",
++      "unit": "celsius",
++      "scale": 1,
++      "offset": 0,
++      "min": 16,
++      "max": 28,
++      "required_quality": "valid",
++      "direction": "actuator",
++      "cycle_time_ms": 100
++    },
++    {
++      "signal_id": 45,
++      "vss_path": "Vehicle.Cabin.HVAC.Station.Row1.Driver.Temperature",
++      "datatype": "float",
++      "service": "CabinClimateService",
++      "instance": "cabin_climate",
++      "member": "driver_temperature",
++      "field": "value",
++      "unit": "celsius",
++      "scale": 1,
++      "offset": 0,
++      "min": 16,
++      "max": 28,
++      "required_quality": "valid",
++      "direction": "datapoint",
++      "cycle_time_ms": 100
++    }
++  ]
++}
+diff --git a/mw_com_provider/generated/mw_com_provider_instances.rs b/mw_com_provider/generated/mw_com_provider_instances.rs
+index 1ab3908..f7606c2 100644
+--- a/mw_com_provider/generated/mw_com_provider_instances.rs
++++ b/mw_com_provider/generated/mw_com_provider_instances.rs
+@@ -18,4 +18,8 @@ pub mod vehicle {
+         "/Vehicle/Service2/Instance";
+     pub const VEHICLE_VEHICLEDYNAMICSSERVICE_CRUISE_CONTROL_ENABLED_INSTANCE_SPECIFIER: &str =
+         "/Vehicle/Service1/Instance";
++    pub const VEHICLE_CABINCLIMATESERVICE_DRIVER_TEMPERATURE_TARGET_INSTANCE_SPECIFIER: &str =
++        "/Vehicle/Climate2/Instance";
++    pub const VEHICLE_CABINCLIMATESERVICE_DRIVER_TEMPERATURE_INSTANCE_SPECIFIER: &str =
++        "/Vehicle/Climate1/Instance";
+ }
+diff --git a/mw_com_provider/generated/mw_com_provider_interfaces.rs b/mw_com_provider/generated/mw_com_provider_interfaces.rs
+index 95a7193..6429cda 100644
+--- a/mw_com_provider/generated/mw_com_provider_interfaces.rs
++++ b/mw_com_provider/generated/mw_com_provider_interfaces.rs
+@@ -20,4 +20,9 @@ pub mod vehicle {
+         target_speed: Event<crate::mw_com_provider_types::vehicle::TargetSpeed>,
+         cruise_control_enabled: Event<crate::mw_com_provider_types::vehicle::CruiseControlEnabled>,
+     });
++    score_com::interface!(interface CabinClimateService {
++        Id = "CabinClimateService",
++        driver_temperature_target: Event<crate::mw_com_provider_types::vehicle::CabinTemperature>,
++        driver_temperature: Event<crate::mw_com_provider_types::vehicle::CabinTemperature>,
++    });
+ }
+diff --git a/mw_com_provider/generated/mw_com_provider_lola_adapter.rs b/mw_com_provider/generated/mw_com_provider_lola_adapter.rs
+index 6af7d1c..1597489 100644
+--- a/mw_com_provider/generated/mw_com_provider_lola_adapter.rs
++++ b/mw_com_provider/generated/mw_com_provider_lola_adapter.rs
+@@ -51,6 +51,18 @@ type VehicleDynamicsServiceCruiseControlEnabledSubscription = <<LolaRuntime as R
+     crate::mw_com_provider_types::vehicle::CruiseControlEnabled,
+     LolaRuntime,
+ >>::Subscription;
++type CabinClimateServiceInterfaceAlias =
++    crate::mw_com_provider_interfaces::vehicle::CabinClimateServiceInterface;
++type CabinClimateServiceProducer =
++    <CabinClimateServiceInterfaceAlias as Interface>::Producer<LolaRuntime>;
++type CabinClimateServiceOfferedProducer =
++    <CabinClimateServiceProducer as Producer<LolaRuntime>>::OfferedProducer;
++type CabinClimateServiceDriverTemperatureSubscription = <<LolaRuntime as Runtime>::Subscriber<
++    crate::mw_com_provider_types::vehicle::CabinTemperature,
++> as Subscriber<
++    crate::mw_com_provider_types::vehicle::CabinTemperature,
++    LolaRuntime,
++>>::Subscription;
+ 
+ #[allow(dead_code)]
+ enum GeneratedReceiveSubscription {
+@@ -65,6 +77,11 @@ enum GeneratedReceiveSubscription {
+         instance_specifier: String,
+         subscription: VehicleDynamicsServiceCruiseControlEnabledSubscription,
+     },
++    CabinClimateServiceDriverTemperature {
++        instance_name: String,
++        instance_specifier: String,
++        subscription: CabinClimateServiceDriverTemperatureSubscription,
++    },
+ }
+ 
+ impl GeneratedReceiveSubscription {
+@@ -87,6 +104,14 @@ impl GeneratedReceiveSubscription {
+                     && subscribed_instance == instance_specifier
+                     && member_name == "cruise_control_enabled"
+             }
++            Self::CabinClimateServiceDriverTemperature {
++                instance_specifier: subscribed_instance,
++                ..
++            } => {
++                service_name == "CabinClimateService"
++                    && subscribed_instance == instance_specifier
++                    && member_name == "driver_temperature"
++            }
+         }
+     }
+ 
+@@ -99,6 +124,9 @@ impl GeneratedReceiveSubscription {
+             Self::VehicleDynamicsServiceCruiseControlEnabled { subscription, .. } => {
+                 let _ = subscription.unsubscribe();
+             }
++            Self::CabinClimateServiceDriverTemperature { subscription, .. } => {
++                let _ = subscription.unsubscribe();
++            }
+         }
+     }
+ 
+@@ -124,10 +152,9 @@ impl GeneratedReceiveSubscription {
+                     receive_batch_size,
+                 ));
+                 let (mut samples, received) = ready!(receive.poll(cx));
+-                let count = received
+-                    .map_err(|error| {
+-                        LolaScoreRuntimeAdapter::score_error("SCORE speed receive failed", error)
+-                    })?;
++                let count = received.map_err(|error| {
++                    LolaScoreRuntimeAdapter::score_error("SCORE speed receive failed", error)
++                })?;
+                 for _ in 0..count {
+                     let sample = samples.pop_front().ok_or_else(|| {
+                         MwComProviderError::Transport(
+@@ -156,13 +183,12 @@ impl GeneratedReceiveSubscription {
+                     receive_batch_size,
+                 ));
+                 let (mut samples, received) = ready!(receive.poll(cx));
+-                let count = received
+-                    .map_err(|error| {
+-                        LolaScoreRuntimeAdapter::score_error(
+-                            "SCORE cruise_control_enabled receive failed",
+-                            error,
+-                        )
+-                    })?;
++                let count = received.map_err(|error| {
++                    LolaScoreRuntimeAdapter::score_error(
++                        "SCORE cruise_control_enabled receive failed",
++                        error,
++                    )
++                })?;
+                 for _ in 0..count {
+                     let sample = samples.pop_front().ok_or_else(|| {
+                         MwComProviderError::Transport(
+@@ -180,6 +206,40 @@ impl GeneratedReceiveSubscription {
+                 }
+                 Poll::Ready(Ok(()))
+             }
++            Self::CabinClimateServiceDriverTemperature {
++                instance_name,
++                subscription,
++                ..
++            } => {
++                let receive = pin!(subscription.receive(
++                    SampleContainer::new(receive_batch_size),
++                    1,
++                    receive_batch_size,
++                ));
++                let (mut samples, received) = ready!(receive.poll(cx));
++                let count = received.map_err(|error| {
++                    LolaScoreRuntimeAdapter::score_error(
++                        "SCORE driver_temperature receive failed",
++                        error,
++                    )
++                })?;
++                for _ in 0..count {
++                    let sample = samples.pop_front().ok_or_else(|| {
++                        MwComProviderError::Transport(
++                            "SCORE driver_temperature receive returned no sample".into(),
++                        )
++                    })?;
++                    pending_messages.push_back(MwComMessage {
++                        service: "CabinClimateService".into(),
++                        instance: instance_name.clone(),
++                        member: "driver_temperature".into(),
++                        value: MwComValue::F64(sample.value as f64),
++                        source_timestamp: Some(SystemTime::now()),
++                        quality: SignalQuality::Valid,
++                    });
++                }
++                Poll::Ready(Ok(()))
++            }
+         }
+     }
+ }
+@@ -190,6 +250,7 @@ pub struct LolaScoreRuntimeAdapter {
+     receive_subscriptions: Vec<GeneratedReceiveSubscription>,
+     vehicledynamicsservice_offered_producers:
+         HashMap<String, VehicleDynamicsServiceOfferedProducer>,
++    cabinclimateservice_offered_producers: HashMap<String, CabinClimateServiceOfferedProducer>,
+     pending_messages: VecDeque<MwComMessage>,
+     receive_cursor: usize,
+ }
+@@ -206,6 +267,7 @@ impl LolaScoreRuntimeAdapter {
+             runtime: None,
+             receive_subscriptions: Vec::new(),
+             vehicledynamicsservice_offered_producers: HashMap::new(),
++            cabinclimateservice_offered_producers: HashMap::new(),
+             pending_messages: VecDeque::new(),
+             receive_cursor: 0,
+         }
+@@ -231,6 +293,7 @@ impl LolaScoreRuntimeAdapter {
+     fn validate_binding(binding: ScoreBinding<'_>) -> Result<(), MwComProviderError> {
+         match binding.service_name {
+             "VehicleDynamicsService" => Ok(()),
++            "CabinClimateService" => Ok(()),
+             other => Err(MwComProviderError::Transport(format!(
+                 "LolaScoreRuntimeAdapter is not generated for SCORE service {other}"
+             ))),
+@@ -320,6 +383,40 @@ impl LolaScoreRuntimeAdapter {
+             .get(&instance_specifier)
+             .ok_or_else(|| MwComProviderError::Transport("SCORE producer was not offered".into()))
+     }
++
++    fn ensure_cabinclimateservice_offered_producer(
++        &mut self,
++        binding: ScoreBinding<'_>,
++    ) -> Result<&CabinClimateServiceOfferedProducer, MwComProviderError> {
++        if binding.service_name != "CabinClimateService" {
++            return Err(MwComProviderError::Transport(format!(
++                "CabinClimateService producer cannot publish {}",
++                binding.service_name
++            )));
++        }
++
++        let instance_specifier = binding.instance_specifier.to_string();
++        if !self
++            .cabinclimateservice_offered_producers
++            .contains_key(&instance_specifier)
++        {
++            let specifier = Self::instance_specifier(binding)?;
++            let producer = self
++                .runtime()?
++                .producer_builder::<CabinClimateServiceInterfaceAlias>(specifier)
++                .build()
++                .map_err(|error| Self::score_error("SCORE producer build failed", error))?;
++            let offered = producer
++                .offer()
++                .map_err(|error| Self::score_error("SCORE producer offer failed", error))?;
++            self.cabinclimateservice_offered_producers
++                .insert(instance_specifier.clone(), offered);
++        }
++
++        self.cabinclimateservice_offered_producers
++            .get(&instance_specifier)
++            .ok_or_else(|| MwComProviderError::Transport("SCORE producer was not offered".into()))
++    }
+ }
+ 
+ #[async_trait]
+@@ -342,6 +439,14 @@ impl ScoreRuntimeAdapter for LolaScoreRuntimeAdapter {
+             element_kind: "event",
+             payload_type: "TargetSpeed",
+         })?;
++        self.ensure_cabinclimateservice_offered_producer(ScoreBinding {
++            service_name: "CabinClimateService",
++            instance_name: "cabin_climate_actuator",
++            instance_specifier: "/Vehicle/Climate2/Instance",
++            member_name: "driver_temperature_target",
++            element_kind: "event",
++            payload_type: "CabinTemperature",
++        })?;
+         Ok(())
+     }
+ 
+@@ -355,6 +460,11 @@ impl ScoreRuntimeAdapter for LolaScoreRuntimeAdapter {
+                 .unoffer()
+                 .map_err(|error| Self::score_error("SCORE producer unoffer failed", error))?;
+         }
++        for (_instance_specifier, producer) in self.cabinclimateservice_offered_producers.drain() {
++            producer
++                .unoffer()
++                .map_err(|error| Self::score_error("SCORE producer unoffer failed", error))?;
++        }
+         self.pending_messages.clear();
+         self.receive_cursor = 0;
+         self.runtime = None;
+@@ -375,6 +485,17 @@ impl ScoreRuntimeAdapter for LolaScoreRuntimeAdapter {
+                     .map_err(|error| Self::score_error("SCORE service discovery failed", error))?;
+                 Ok(instances.into_iter().next().is_some())
+             }
++            "CabinClimateService" => {
++                let discovery = self
++                    .runtime()?
++                    .find_service::<CabinClimateServiceInterfaceAlias>(
++                        FindServiceSpecifier::Specific(Self::instance_specifier(binding)?),
++                    );
++                let instances = discovery
++                    .get_available_instances()
++                    .map_err(|error| Self::score_error("SCORE service discovery failed", error))?;
++                Ok(instances.into_iter().next().is_some())
++            }
+             other => Err(MwComProviderError::Transport(format!(
+                 "LolaScoreRuntimeAdapter is not generated for SCORE service {other}"
+             ))),
+@@ -464,6 +585,41 @@ impl ScoreRuntimeAdapter for LolaScoreRuntimeAdapter {
+                 );
+                 Ok(())
+             }
++            ("CabinClimateService", "driver_temperature") => {
++                let discovery = self
++                    .runtime()?
++                    .find_service::<CabinClimateServiceInterfaceAlias>(
++                        FindServiceSpecifier::Specific(Self::instance_specifier(binding)?),
++                    );
++                let consumer_builder = discovery
++                    .get_available_instances()
++                    .map_err(|error| Self::score_error("SCORE service discovery failed", error))?
++                    .into_iter()
++                    .next()
++                    .ok_or_else(|| {
++                        MwComProviderError::Transport(format!(
++                            "SCORE service {} at {} is not available",
++                            binding.service_name, binding.instance_specifier
++                        ))
++                    })?;
++                let consumer = consumer_builder
++                    .build()
++                    .map_err(|error| Self::score_error("SCORE consumer build failed", error))?;
++                let subscription = consumer
++                    .driver_temperature
++                    .subscribe(queue_capacity)
++                    .map_err(|error| {
++                        Self::score_error("SCORE driver_temperature subscribe failed", error)
++                    })?;
++                self.receive_subscriptions.push(
++                    GeneratedReceiveSubscription::CabinClimateServiceDriverTemperature {
++                        instance_name: binding.instance_name.to_string(),
++                        instance_specifier,
++                        subscription,
++                    },
++                );
++                Ok(())
++            }
+             _ => Ok(()),
+         }
+     }
+@@ -517,6 +673,28 @@ impl ScoreRuntimeAdapter for LolaScoreRuntimeAdapter {
+                     .send()
+                     .map_err(|error| Self::score_error("SCORE target_speed publish failed", error))
+             }
++            ("CabinClimateService", "driver_temperature_target") => {
++                let value = numeric_value(&message.value, binding).map(|value| value as f32)?;
++                let producer = self.ensure_cabinclimateservice_offered_producer(binding)?;
++                tracing::debug!(value = ?value, "SCORE driver_temperature_target actuation sample publishing");
++                let uninit_sample =
++                    producer
++                        .driver_temperature_target
++                        .allocate()
++                        .map_err(|error| {
++                            Self::score_error(
++                                "SCORE driver_temperature_target allocate failed",
++                                error,
++                            )
++                        })?;
++                let sample =
++                    uninit_sample.write(crate::mw_com_provider_types::vehicle::CabinTemperature {
++                        value: value,
++                    });
++                sample.send().map_err(|error| {
++                    Self::score_error("SCORE driver_temperature_target publish failed", error)
++                })
++            }
+             (_, other) => Err(MwComProviderError::Transport(format!(
+                 "SCORE actuation is not generated for {}:{}",
+                 binding.service_name, other
+diff --git a/mw_com_provider/generated/mw_com_provider_metadata.rs b/mw_com_provider/generated/mw_com_provider_metadata.rs
+index ca849be..4cd7be6 100644
+--- a/mw_com_provider/generated/mw_com_provider_metadata.rs
++++ b/mw_com_provider/generated/mw_com_provider_metadata.rs
+@@ -83,6 +83,13 @@ pub const GENERATED_STRUCT_FIELD_ACCESSORS: &[GeneratedStructFieldAccessor] = &[
+         size: 1,
+         alignment: 1,
+     },
++    GeneratedStructFieldAccessor {
++        struct_name: "vehicle::CabinTemperature",
++        field_name: "value",
++        datatype: "float",
++        size: 4,
++        alignment: 4,
++    },
+ ];
+ 
+ pub const GENERATED_GENERIC_MW_COM_ELEMENTS: &[GenericMwComElement] = &[
+@@ -119,6 +126,28 @@ pub const GENERATED_GENERIC_MW_COM_ELEMENTS: &[GenericMwComElement] = &[
+         sample_alignment: 1,
+         has_serialized_format: false,
+     },
++    GenericMwComElement {
++        service_name: "CabinClimateService",
++        instance_name: "cabin_climate_actuator",
++        instance_specifier: "/Vehicle/Climate2/Instance",
++        member_name: "driver_temperature_target",
++        element_kind: "event",
++        payload_type: "CabinTemperature",
++        sample_size: 4,
++        sample_alignment: 4,
++        has_serialized_format: false,
++    },
++    GenericMwComElement {
++        service_name: "CabinClimateService",
++        instance_name: "cabin_climate",
++        instance_specifier: "/Vehicle/Climate1/Instance",
++        member_name: "driver_temperature",
++        element_kind: "event",
++        payload_type: "CabinTemperature",
++        sample_size: 4,
++        sample_alignment: 4,
++        has_serialized_format: false,
++    },
+ ];
+ 
+ pub fn find_struct_field_accessor(
+diff --git a/mw_com_provider/generated/mw_com_provider_types.rs b/mw_com_provider/generated/mw_com_provider_types.rs
+index ed96429..90bec8e 100644
+--- a/mw_com_provider/generated/mw_com_provider_types.rs
++++ b/mw_com_provider/generated/mw_com_provider_types.rs
+@@ -42,4 +42,10 @@ pub mod vehicle {
+     pub struct CruiseControlEnabled {
+         pub value: bool,
+     }
++    #[repr(C)]
++    #[derive(Debug, Clone, PartialEq, Default, Reloc, CommData)]
++    #[comm_data(id = "CabinTemperature")]
++    pub struct CabinTemperature {
++        pub value: f32,
++    }
+ }
+diff --git a/mw_com_provider/models/vehicle_dynamics.json b/mw_com_provider/models/vehicle_dynamics.json
+index 0907a2c..6d7d56a 100644
+--- a/mw_com_provider/models/vehicle_dynamics.json
++++ b/mw_com_provider/models/vehicle_dynamics.json
+@@ -1,146 +1,214 @@
+-{
+-  "namespaces": [
+-    {
+-      "interfaces": [
+-        {
+-          "events": [
+-            {
+-              "datatype": "SpeedSample",
+-              "has_serialized_format": false,
+-              "name": "speed",
+-              "provider": {
+-                "field": "value",
+-                "instance": "front_vehicle",
+-                "instance_specifier": "/Vehicle/Service1/Instance",
+-                "service": "VehicleDynamicsService",
+-                "vss": {
+-                  "cycle_time_ms": 100,
+-                  "datatype": "double",
+-                  "direction": "datapoint",
+-                  "max": 300,
+-                  "min": 0,
+-                  "offset": 0,
+-                  "path": "Vehicle.Speed",
+-                  "required_quality": "valid",
+-                  "scale": 3.6,
+-                  "signal_id": 42,
+-                  "unit": "km/h"
+-                }
+-              },
+-              "sample_alignment": 8,
+-              "sample_size": 16
+-            },
+-            {
+-              "datatype": "TargetSpeed",
+-              "has_serialized_format": false,
+-              "name": "target_speed",
+-              "provider": {
+-                "field": "value",
+-                "instance": "front_vehicle_actuator",
+-                "instance_specifier": "/Vehicle/Service2/Instance",
+-                "service": "VehicleDynamicsService",
+-                "vss": {
+-                  "cycle_time_ms": 100,
+-                  "datatype": "double",
+-                  "direction": "actuator",
+-                  "max": 180,
+-                  "min": 0,
+-                  "offset": 0,
+-                  "path": "Vehicle.ADAS.CruiseControl.TargetSpeed",
+-                  "required_quality": "valid",
+-                  "scale": 1,
+-                  "signal_id": 43,
+-                  "unit": "km/h"
+-                }
+-              },
+-              "sample_alignment": 8,
+-              "sample_size": 8
+-            },
+-            {
+-              "datatype": "CruiseControlEnabled",
+-              "has_serialized_format": false,
+-              "name": "cruise_control_enabled",
+-              "provider": {
+-                "field": "value",
+-                "instance": "front_vehicle",
+-                "instance_specifier": "/Vehicle/Service1/Instance",
+-                "service": "VehicleDynamicsService",
+-                "vss": {
+-                  "cycle_time_ms": 250,
+-                  "datatype": "boolean",
+-                  "direction": "datapoint",
+-                  "path": "Vehicle.ADAS.CruiseControl.IsEnabled",
+-                  "required_quality": "valid",
+-                  "signal_id": 44
+-                }
+-              },
+-              "sample_alignment": 1,
+-              "sample_size": 1
+-            }
+-          ],
+-          "name": "VehicleDynamicsService"
+-        }
+-      ],
+-      "name": "vehicle",
+-      "namespaces": [],
+-      "structs": [
+-        {
+-          "members": [
+-            {
+-              "datatype": "double",
+-              "name": "value",
+-              "sample_alignment": 8,
+-              "sample_size": 8
+-            },
+-            {
+-              "datatype": "uint8",
+-              "name": "quality",
+-              "sample_alignment": 1,
+-              "sample_size": 1
+-            }
+-          ],
+-          "name": "SpeedSample"
+-        },
+-        {
+-          "members": [
+-            {
+-              "datatype": "double",
+-              "name": "target_speed",
+-              "sample_alignment": 8,
+-              "sample_size": 8
+-            },
+-            {
+-              "datatype": "boolean",
+-              "name": "enabled",
+-              "sample_alignment": 1,
+-              "sample_size": 1
+-            }
+-          ],
+-          "name": "CruiseControlState"
+-        },
+-        {
+-          "members": [
+-            {
+-              "datatype": "double",
+-              "name": "value",
+-              "sample_alignment": 8,
+-              "sample_size": 8
+-            }
+-          ],
+-          "name": "TargetSpeed"
+-        },
+-        {
+-          "members": [
+-            {
+-              "datatype": "boolean",
+-              "name": "value",
+-              "sample_alignment": 1,
+-              "sample_size": 1
+-            }
+-          ],
+-          "name": "CruiseControlEnabled"
+-        }
+-      ]
+-    }
+-  ]
+-}
++{
++  "namespaces": [
++    {
++      "interfaces": [
++        {
++          "events": [
++            {
++              "datatype": "SpeedSample",
++              "has_serialized_format": false,
++              "name": "speed",
++              "provider": {
++                "field": "value",
++                "instance": "front_vehicle",
++                "instance_specifier": "/Vehicle/Service1/Instance",
++                "service": "VehicleDynamicsService",
++                "vss": {
++                  "cycle_time_ms": 100,
++                  "datatype": "double",
++                  "direction": "datapoint",
++                  "max": 300,
++                  "min": 0,
++                  "offset": 0,
++                  "path": "Vehicle.Speed",
++                  "required_quality": "valid",
++                  "scale": 3.6,
++                  "signal_id": 42,
++                  "unit": "km/h"
++                }
++              },
++              "sample_alignment": 8,
++              "sample_size": 16
++            },
++            {
++              "datatype": "TargetSpeed",
++              "has_serialized_format": false,
++              "name": "target_speed",
++              "provider": {
++                "field": "value",
++                "instance": "front_vehicle_actuator",
++                "instance_specifier": "/Vehicle/Service2/Instance",
++                "service": "VehicleDynamicsService",
++                "vss": {
++                  "cycle_time_ms": 100,
++                  "datatype": "double",
++                  "direction": "actuator",
++                  "max": 180,
++                  "min": 0,
++                  "offset": 0,
++                  "path": "Vehicle.ADAS.CruiseControl.TargetSpeed",
++                  "required_quality": "valid",
++                  "scale": 1,
++                  "signal_id": 43,
++                  "unit": "km/h"
++                }
++              },
++              "sample_alignment": 8,
++              "sample_size": 8
++            },
++            {
++              "datatype": "CruiseControlEnabled",
++              "has_serialized_format": false,
++              "name": "cruise_control_enabled",
++              "provider": {
++                "field": "value",
++                "instance": "front_vehicle",
++                "instance_specifier": "/Vehicle/Service1/Instance",
++                "service": "VehicleDynamicsService",
++                "vss": {
++                  "cycle_time_ms": 250,
++                  "datatype": "boolean",
++                  "direction": "datapoint",
++                  "path": "Vehicle.ADAS.CruiseControl.IsEnabled",
++                  "required_quality": "valid",
++                  "signal_id": 44
++                }
++              },
++              "sample_alignment": 1,
++              "sample_size": 1
++            }
++          ],
++          "name": "VehicleDynamicsService"
++        },
++        {
++          "events": [
++            {
++              "datatype": "CabinTemperature",
++              "has_serialized_format": false,
++              "name": "driver_temperature_target",
++              "provider": {
++                "field": "value",
++                "instance": "cabin_climate_actuator",
++                "instance_specifier": "/Vehicle/Climate2/Instance",
++                "service": "CabinClimateService",
++                "vss": {
++                  "cycle_time_ms": 100,
++                  "datatype": "float",
++                  "direction": "actuator",
++                  "max": 28,
++                  "min": 16,
++                  "offset": 0,
++                  "path": "Vehicle.Cabin.HVAC.Station.Row1.Driver.Temperature",
++                  "required_quality": "valid",
++                  "scale": 1,
++                  "signal_id": 45,
++                  "unit": "celsius"
++                }
++              },
++              "sample_alignment": 4,
++              "sample_size": 4
++            },
++            {
++              "datatype": "CabinTemperature",
++              "has_serialized_format": false,
++              "name": "driver_temperature",
++              "provider": {
++                "field": "value",
++                "instance": "cabin_climate",
++                "instance_specifier": "/Vehicle/Climate1/Instance",
++                "service": "CabinClimateService",
++                "vss": {
++                  "cycle_time_ms": 100,
++                  "datatype": "float",
++                  "direction": "datapoint",
++                  "max": 28,
++                  "min": 16,
++                  "offset": 0,
++                  "path": "Vehicle.Cabin.HVAC.Station.Row1.Driver.Temperature",
++                  "required_quality": "valid",
++                  "scale": 1,
++                  "signal_id": 45,
++                  "unit": "celsius"
++                }
++              },
++              "sample_alignment": 4,
++              "sample_size": 4
++            }
++          ],
++          "name": "CabinClimateService"
++        }
++      ],
++      "name": "vehicle",
++      "namespaces": [],
++      "structs": [
++        {
++          "members": [
++            {
++              "datatype": "double",
++              "name": "value",
++              "sample_alignment": 8,
++              "sample_size": 8
++            },
++            {
++              "datatype": "uint8",
++              "name": "quality",
++              "sample_alignment": 1,
++              "sample_size": 1
++            }
++          ],
++          "name": "SpeedSample"
++        },
++        {
++          "members": [
++            {
++              "datatype": "double",
++              "name": "target_speed",
++              "sample_alignment": 8,
++              "sample_size": 8
++            },
++            {
++              "datatype": "boolean",
++              "name": "enabled",
++              "sample_alignment": 1,
++              "sample_size": 1
++            }
++          ],
++          "name": "CruiseControlState"
++        },
++        {
++          "members": [
++            {
++              "datatype": "double",
++              "name": "value",
++              "sample_alignment": 8,
++              "sample_size": 8
++            }
++          ],
++          "name": "TargetSpeed"
++        },
++        {
++          "members": [
++            {
++              "datatype": "boolean",
++              "name": "value",
++              "sample_alignment": 1,
++              "sample_size": 1
++            }
++          ],
++          "name": "CruiseControlEnabled"
++        },
++        {
++          "members": [
++            {
++              "datatype": "float",
++              "name": "value",
++              "sample_alignment": 4,
++              "sample_size": 4
++            }
++          ],
++          "name": "CabinTemperature"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/mw_com_provider/src/config.rs b/mw_com_provider/src/config.rs
+index 62084a7..31998b1 100644
+--- a/mw_com_provider/src/config.rs
++++ b/mw_com_provider/src/config.rs
+@@ -109,7 +109,12 @@ impl ProviderConfig {
+                     mapping.vss_path
+                 )));
+             }
+-            if !signal_ids.insert(mapping.signal_id) {
++            // One path may be fed by one event and actuated through another, as a setpoint is.
++            let receives = mapping.direction.receives_datapoints();
++            let actuates = mapping.direction.accepts_actuation();
++            if (receives && !signal_ids.insert((mapping.signal_id, false)))
++                || (actuates && !signal_ids.insert((mapping.signal_id, true)))
++            {
+                 return Err(MwComProviderError::Config(format!(
+                     "duplicate signal id {} in mapping config",
+                     mapping.signal_id
+@@ -281,6 +286,15 @@ mod tests {
+         assert!(error.to_string().contains("duplicate signal id 1"));
+     }
+ 
++    #[test]
++    fn accepts_one_signal_fed_and_actuated_through_two_members() {
++        let mut target = mapping(1);
++        target.member = "target".into();
++        target.direction = Direction::Actuator;
++
++        config(vec![target, mapping(1)]).validate().unwrap();
++    }
++
+     #[test]
+     fn rejects_duplicate_mw_com_bindings() {
+         let mut second_mapping = mapping(2);
+diff --git a/mw_com_provider/src/mapper.rs b/mw_com_provider/src/mapper.rs
+index 9750470..25d08c5 100644
+--- a/mw_com_provider/src/mapper.rs
++++ b/mw_com_provider/src/mapper.rs
+@@ -56,7 +56,12 @@ impl MwComMapper {
+                 MwComKey::new(&mapping.service, &mapping.instance, &mapping.member),
+                 mapping.clone(),
+             );
+-            by_signal_id.insert(mapping.signal_id, mapping.clone());
++            // Where one signal has two mappings, actuation goes to the one that accepts it.
++            if mapping.direction.accepts_actuation()
++                || !by_signal_id.contains_key(&mapping.signal_id)
++            {
++                by_signal_id.insert(mapping.signal_id, mapping.clone());
++            }
+         }
+ 
+         Ok(Self {

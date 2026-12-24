@@ -1,0 +1,15 @@
+# Identity (class/subtype/layer/name) comes from this file's own path, never restated here.
+#
+# Recipe-only: build.sh compiles pinned upstream sources with two patches and leaves a local image.
+# The main terms; libacl is linked in statically (see the README).
+build: recipe
+license: Apache-2.0 AND LGPL-2.1-or-later
+annotations:
+  role: score-vss-bridge
+  arch: x86_64
+  kuksa-databroker: 0.7.2
+  kuksa-databroker-commit: 23914e2bb81fea9168aaad132c1895ba749cfb4a
+  kuksa-incubation-commit: 94a9952bbb723649ff10beb0350e420a5d144611
+  score-communication: v0.7.0
+  score-communication-commit: e4fba937dbd9882455b42da53c331221581138e2
+  score-baselibs-commit: dfbcb205b5846c63fc451c73576934118c26a9f5
