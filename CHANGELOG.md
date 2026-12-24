@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file. Format foll
 
 - `hpc/ad/middleware/score-platform`: the Eclipse S-CORE 1.0.0 platform and showcases, from the official
   release archives, with the OpenSOVD gateway and classic diagnostic adapter they carry.
+  `DOIP_DEVICE` sets the route `score-run diagnostics` needs to find ECUs on a network without a default route.
 - `zone/linux/app/cda-ecu-sim`: OpenSOVD's ECU simulator (UDS over DoIP), from the commit S-CORE pins.
 - `svc/signal/app/kuksa-score-bridge`, recipe only: KUKSA Databroker 0.7.2 with its S-CORE `mw::com` provider, and an
   S-CORE cabin app that publishes speed and owns the driver's temperature setpoint.

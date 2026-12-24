@@ -21,6 +21,8 @@ RUN mkdir /out/platform /out/showcases && chmod 0644 /out/doc/* \
     && tar -xzf /in/showcases.tar.gz -C /out/showcases --no-same-owner
 
 FROM ${UPSTREAM}
+# Only for score-run's DOIP_DEVICE route.
+RUN apt-get update && apt-get install -y --no-install-recommends iproute2 && rm -rf /var/lib/apt/lists/*
 COPY --from=fetch /out/platform/ /
 COPY --from=fetch /out/showcases/ /
 COPY --from=fetch /out/doc/ /usr/share/doc/score/

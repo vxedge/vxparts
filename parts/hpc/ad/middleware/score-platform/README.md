@@ -31,7 +31,8 @@ score-run exec CMD...    any command in the image
 `diagnostics` finds ECUs by a DoIP broadcast to 255.255.255.255, so it needs a route for that
 address, and a network that does not translate it. A default Podman bridge does translate it: the
 request then comes from the bridge's own address, the ECUs answer there, and they stay `Offline`.
-An `--internal` network with a default route added works. `zone/linux/app/cda-ecu-sim` is an ECU
+An `--internal` network with a default route added works; so does `DOIP_DEVICE=eth0` with the `NET_ADMIN`
+capability, which sets that one route. `zone/linux/app/cda-ecu-sim` is an ECU
 for it to find.
 
 ## Verified 2026-12-23, on S-CORE 1.0.0
