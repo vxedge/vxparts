@@ -8,20 +8,23 @@ vs. ADAS slice SLA), `ARCHITECTURE.md` §8. Deployed on demand via `vxedge ota u
 
 ## What it packages
 
-`vxota` from the [vxota](https://github.com/vxedge/vxota) v0.1.1 release (commit `621a51f`), the x86_64 GNU
+`vxota` from the [vxota](https://github.com/vxedge/vxota) v0.1.2 release (commit `5e4d9d5`), the x86_64 GNU
 build, verified against the release tarball's sha256 (`part.yaml`) before it is packaged. The source lives in
 that repo; this part owns the published image. Its `upstream` pin is the Debian runtime base.
 
 The image's entrypoint is `vxota`, so a placed service runs it as `vxota serve --artifacts-dir ... --listen ...`.
 
+Published as `ghcr.io/vxedge/parts/svc/ota/app/vxota:0.1.1`,
+`sha256:38dc26f33a08dc0af3085e86caa07eb697559200d52c12e3730a7cd2e78e213d`. 0.1.2 is not published yet.
+
 ## Build and publish
 
 ```sh
-./parts/svc/ota/app/vxota/stage.sh
-./scripts/publish/publish-container.sh parts/svc/ota/app/vxota 0.1.1
+./parts/svc/ota/app/vxota/stage-release.sh
+./scripts/publish/publish-container.sh parts/svc/ota/app/vxota 0.1.2
 ```
 
-Bump the release, commit and checksum in `part.yaml` and `stage.sh` together when vxota moves.
+Bump the release, commit and checksum in `part.yaml` and `stage-release.sh` together when vxota moves.
 
 ## Dev/test builds
 

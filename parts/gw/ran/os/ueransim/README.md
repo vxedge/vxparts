@@ -9,14 +9,14 @@ Classification: `class=gw`, `subtype=ran`, `layer=os`.
 ## vxprobe: run `./stage-release.sh` first
 
 The image bundles `vxprobe` so a campaign's reflector can run inside a UE's own pod and network
-namespace. It is the vxagents release named in `part.yaml` (`vxagents-release`, now `v0.2.3`):
+namespace. It is the vxagents release named in `part.yaml` (`vxagents-release`, now `v0.3.0`):
 `./stage-release.sh` downloads that release's x86_64 tarball, checks it against
 `vxagents-tarball-sha256` and stages the binary in `bin/`, which is gitignored. The script is
 named `stage-*.sh` so CI runs it before the build, as it does for `agent/load/app/vxtraffic`.
 
 ```
 ./stage-release.sh
-../../../../../scripts/publish/publish-container.sh gw/ran/os/ueransim 0.1.0
+../../../../../scripts/publish/publish-container.sh gw/ran/os/ueransim 0.1.1
 ```
 
 ## Upstream pin
@@ -55,7 +55,7 @@ distributed.
 ## Published
 
 `ghcr.io/vxedge/parts/gw/ran/os/ueransim:0.1.0`, `sha256:39393bb1982f57f4c3b14ff743baea810868b089d7ceda633b85026817fe066a`,
-with UERANSIM v3.2.7 and vxprobe 0.2.3.
+with UERANSIM v3.2.7 and vxprobe 0.2.3. The recipe now bundles vxprobe 0.3.0, for 0.1.1, which is not published yet.
 
 Verified 2026-11-13 before publishing: vxedge's `fiveg_podman` integration test, pointed at both
 0.1.0 images, brought up the core and RAN pods, attached both UEs (each got a PDU-session address)

@@ -2,8 +2,8 @@
 # Stage the vxagents release binary this part packages into bin/, after verifying the tarball.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-version=0.2.0
-want=55b4bf3b449cad32b614be35db12431dcdf917ef49c04de2b3762c2a1af01ab9
+version=0.3.0
+want=54b78a606a534164f627d19dd40ce9efa6e19ba5f15142bd82061658607229db
 tarball=vxagents-$version-x86_64-unknown-linux-gnu.tar.gz
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
