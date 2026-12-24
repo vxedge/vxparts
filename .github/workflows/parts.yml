@@ -35,6 +35,8 @@ on:
           - parts/hpc/ad/app/executorch-perception
           - parts/agent/load/app/membw
           - parts/zone/linux/middleware/vxcangw
+          - parts/hpc/ad/middleware/score-platform
+          - parts/zone/linux/app/cda-ecu-sim
       tag:
         description: 'SemVer tag to publish'
         required: true

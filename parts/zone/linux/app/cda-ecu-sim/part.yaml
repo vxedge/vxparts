@@ -1,0 +1,13 @@
+# Identity (class/subtype/layer/name) comes from this file's own path, never restated here.
+#
+# Built from source: OpenSOVD publishes no image of its ECU simulator. The commit is the one S-CORE
+# 1.0.0 builds its classic diagnostic adapter from, so the simulator and the ECU databases in
+# hpc/ad/middleware/score-platform match.
+license: Apache-2.0
+upstream:
+  ref: docker.io/library/eclipse-temurin:21-jre
+  digest: sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
+annotations:
+  role: uds-ecu-simulator
+  opensovd-source-repo: https://github.com/eclipse-opensovd/classic-diagnostic-adapter
+  opensovd-cda-commit: 14d785915032e4fffdd57918067ea02bf7b1e88f

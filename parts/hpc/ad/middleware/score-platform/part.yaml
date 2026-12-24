@@ -1,0 +1,21 @@
+# Identity (class/subtype/layer/name) comes from this file's own path, never restated here.
+#
+# Eclipse S-CORE publishes its platform and showcases as release archives, not as a container image.
+# This part unpacks the two Linux x86_64 archives of one release, unmodified, onto the Debian 12
+# base that S-CORE's own CI runs them on. Nothing is compiled here.
+# The main terms; libacl is linked in statically. The README itemises the rest.
+license: Apache-2.0 AND LGPL-2.1-or-later
+upstream:
+  ref: docker.io/library/debian:12-slim
+  digest: sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f
+annotations:
+  role: score-platform
+  score-release: v1.0.0
+  score-release-state: release
+  score-source-repo: https://github.com/eclipse-score/reference_integration
+  score-platform-sha256: a0d2675246a502c1dd3fcf2ef857b077b0c407c2219cc816858ce97c6aae1dce
+  score-showcases-sha256: badd12254e23c0c600dd66335858b283e85be816a778658267c6b7bcfd40e2c7
+  score-source-commit: 5b94fd01b1458347cb8932da20930e5f154cc4c6
+  score-sbom-sha256: cec352d01ba3a9448123c0f270973eab2112892cc66b53ad312c141acb4450fc
+  opensovd-core-commit: d5627fd163f66496ac0e89a4d0718dd94b78bcc7
+  opensovd-cda-commit: 14d785915032e4fffdd57918067ea02bf7b1e88f

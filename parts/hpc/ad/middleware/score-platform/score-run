@@ -1,0 +1,48 @@
+#!/bin/sh
+# score-run: the entry point of the score-platform part. It only starts upstream's own binaries with
+# upstream's own configuration.
+#
+#   score-run check [NAME]   run every showcase, or the one named; exit non-zero if one fails
+#   score-run diagnostics    run the OpenSOVD gateway in front of the diagnostic adapter, until stopped
+#   score-run exec CMD...    run a command in the image
+set -u
+CLI=/showcases/bin/cli
+
+check() {
+  log=$(mktemp)
+  "$CLI" --examples "${1:-all}" >"$log" 2>&1 </dev/null
+  rc=$?
+  cat "$log"
+  # The CLI reports each application's exit status. "All done!" is required as well: without it the
+  # CLI stopped early.
+  grep -q 'All done!' "$log" || rc=1
+  grep -q '^S-CORE platform run: FAILED\|diagnostics_check: FAILED' "$log" && rc=1
+  passed=$(grep -c "^✅ Example .* finished successfully" "$log")
+  if [ "$rc" -eq 0 ]; then echo "score-run: PASSED $passed"; else echo "score-run: FAILED (rc $rc, $passed passed)"; fi
+  rm -f "$log"
+  exit "$rc"
+}
+
+# The commands and environment of showcases/configs/diagnostics.score.json, without its check and
+# its shutdown. Either process ending ends the container, so a crash is visible from outside.
+diagnostics() {
+  mkdir -p /data/diagnostics/flash /data/diagnostics/storage
+  export CDA_CONFIG_FILE="${CDA_CONFIG_FILE:-/showcases/data/diagnostics/opensovd-cda.toml}"
+  /usr/bin/diagnostics/opensovd-cda "$@" & cda=$!
+  SOVD_URL="${SOVD_URL:-http://0.0.0.0:7690/sovd}" \
+  SOVD_UPSTREAM_URL="${SOVD_UPSTREAM_URL:-unix:///run/opensovd-cda.sock:/vehicle/v15}" \
+    /usr/bin/diagnostics/opensovd-gateway & gw=$!
+  trap 'kill $cda $gw 2>/dev/null; wait; exit 0' TERM INT
+  while kill -0 $cda 2>/dev/null && kill -0 $gw 2>/dev/null; do sleep 1 & wait $!; done
+  echo "score-run: a diagnostics process ended" >&2
+  kill $cda $gw 2>/dev/null
+  exit 1
+}
+
+mode="${1:-check}"; [ $# -gt 0 ] && shift
+case "$mode" in
+  check) check "$@" ;;
+  diagnostics) diagnostics "$@" ;;
+  exec) exec "$@" ;;
+  *) sed -n '2,9s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+esac

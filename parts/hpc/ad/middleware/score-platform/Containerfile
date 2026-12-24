@@ -1,0 +1,34 @@
+# hpc/ad/middleware/score-platform: the Eclipse S-CORE platform (its daemons, with the OpenSOVD
+# gateway and classic diagnostic adapter) and S-CORE's showcases, from the official release archives.
+#
+# Upstream splits a device image into layers: 1 the OS, 2 the platform, 3 the showcases that check
+# it. The same split is kept here, one image layer each, so layer 3 checks layer 2, not a copy of
+# its own. Every download is checked against a sha256 in this file.
+ARG UPSTREAM
+FROM ${UPSTREAM} AS fetch
+ARG RELEASE=https://github.com/eclipse-score/reference_integration/releases/download/v1.0.0
+ARG SOURCE=https://raw.githubusercontent.com/eclipse-score/reference_integration/5b94fd01b1458347cb8932da20930e5f154cc4c6
+ADD --checksum=sha256:a0d2675246a502c1dd3fcf2ef857b077b0c407c2219cc816858ce97c6aae1dce \
+    ${RELEASE}/score-platform-linux-x86_64.tar.gz /in/platform.tar.gz
+ADD --checksum=sha256:badd12254e23c0c600dd66335858b283e85be816a778658267c6b7bcfd40e2c7 \
+    ${RELEASE}/score-showcases-linux-x86_64.tar.gz /in/showcases.tar.gz
+ADD --checksum=sha256:cec352d01ba3a9448123c0f270973eab2112892cc66b53ad312c141acb4450fc \
+    ${RELEASE}/sbom.spdx.json /out/doc/sbom.spdx.json
+ADD --checksum=sha256:0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594 ${SOURCE}/LICENSE /out/doc/LICENSE
+ADD --checksum=sha256:32803fc594989782008a20d853b634f5e4bd47afeb15aaf898f521481e33b177 ${SOURCE}/NOTICE /out/doc/NOTICE
+RUN mkdir /out/platform /out/showcases && chmod 0644 /out/doc/* \
+    && tar -xzf /in/platform.tar.gz -C /out/platform --no-same-owner \
+    && tar -xzf /in/showcases.tar.gz -C /out/showcases --no-same-owner
+
+FROM ${UPSTREAM}
+COPY --from=fetch /out/platform/ /
+COPY --from=fetch /out/showcases/ /
+COPY --from=fetch /out/doc/ /usr/share/doc/score/
+COPY --chmod=0755 score-run /usr/local/bin/score-run
+# Every shipped binary must resolve its libraries on this base.
+RUN ! find /usr/bin/launch_manager /usr/bin/config_management /usr/bin/crypto /usr/bin/datarouter \
+        /usr/bin/diagnostics /usr/bin/platform_info /showcases/bin -type f -perm /111 \
+        -exec ldd {} + 2>/dev/null | grep 'not found'
+EXPOSE 7690
+ENTRYPOINT ["/usr/local/bin/score-run"]
+CMD ["check"]
