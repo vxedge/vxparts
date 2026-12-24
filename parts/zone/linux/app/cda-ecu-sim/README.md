@@ -31,10 +31,23 @@ the DoIP broadcast: see `score-platform`'s README.
 With `score-platform`'s adapter: found by DoIP broadcast, variant detected, and its VIN, live data
 and faults read over SOVD.
 
+## Licences
+
+Reviewed 2026-12-24 from the source's build files and Maven Central, not from the built jar. The
+recipe can be published. **Do not publish the image yet**: its notices are missing.
+
+- The simulator is Apache-2.0. Its 68 Java dependencies, resolved from their published metadata, are
+  Apache-2.0, MIT or under the Bouncy Castle licence, but for Logback, which is EPL-1.0 or
+  LGPL-2.1 at the recipient's choice.
+- All are packed into one jar. The image has OpenSOVD's `LICENSE` and `NOTICE`, but no collected
+  notices of these dependencies. Check what the jar keeps, and add what is missing.
+- The base image brings a Java runtime (GPL-2.0 with the Classpath Exception) and Ubuntu packages, with
+  their own licence files.
+
 ## Build
 
 ```sh
 VXPARTS_NO_PUSH=1 ./scripts/publish/publish-container.sh parts/zone/linux/app/cda-ecu-sim 0.1.0
 ```
 
-Not published yet.
+Not published: see Licences.
