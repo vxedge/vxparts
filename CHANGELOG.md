@@ -14,6 +14,14 @@ All notable changes to this project will be documented in this file. Format foll
 
 ### Changed
 
+- `agent/probe/app/vxprobe` and `agent/load/app/vxtraffic` package the vxagents v0.3.0 release (they were on v0.2.0 and
+  v0.2.3), and `gw/ran/os/ueransim` bundles its `vxprobe` (it was v0.2.3). Flags, series and output are unchanged from
+  v0.2.3; the release has the `serde_json` fixes for RUSTSEC-2026-0649, -0650 and -0659. Not published yet: the
+  published images still carry the earlier releases.
+- `svc/ota/app/vxota` packages the vxota v0.1.2 release (it was v0.1.1): `--version` names the build profile, and
+  `tokio` has the fix for RUSTSEC-2026-0386. Key and metadata formats are unchanged. Its stage script is
+  `stage-release.sh`, the name CI runs before a build check. Not published yet.
+- The publish workflow lists `vxprobe`, `vxtraffic` and `vxota`. Publishing stays manual.
 - `hpc/ad/app/executorch-perception` pins `filelock` 4.3.3 (it was 4.2.9), which has the fixes for 30 published
   advisories. No other package changes, and the exported models keep their sha256. Not published: 0.1.0 still
   carries 4.2.9.

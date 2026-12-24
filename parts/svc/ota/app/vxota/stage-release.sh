@@ -2,8 +2,8 @@
 # Stage the vxota release binary this part packages into bin/, after verifying the tarball.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-version=0.1.1
-want=4205fb2c08a0e25daefe2afd3b70f7531a75d1829e1787d7158f1e3c0a868f54
+version=0.1.2
+want=fea31e4e40538e92bcb75e1455f6b1470a73c4c5d6bb1c5b8c2d73acc099ef5f
 tarball=vxota-$version-x86_64-unknown-linux-gnu.tar.gz
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
