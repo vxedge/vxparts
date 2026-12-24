@@ -42,6 +42,10 @@ On 2026-11-08, as the attach zone `ivi-aaos` of `vx-reference-sedan-03` with vxe
 runs, with CarService reading the vehicle's speed and gear from vxvhal across the slice in every run
 (vxperiments `results/aaos-gate-2026-11-08`).
 
+On 2026-12-25, with `cuttlefish-base` 1.60.2: `start.sh` booted the guest, and `stop.sh` stopped it with a second
+Cuttlefish group on the host. CarService read `PERF_VEHICLE_SPEED` and wrote and read back `HVAC_TEMPERATURE_SET`
+through vxvhal 0.3.1 and Databroker 0.7.2. vxvhal ran on the host, on Cuttlefish's own bridge, not in a vxedge vehicle.
+
 ## Reproducibility
 
 `SHA256SUMS` pins the files `cvd fetch` writes for this build. `vbmeta.img`, `vbmeta_system.img`,
@@ -50,6 +54,7 @@ at every launch.
 
 ## Host notes
 
+- `stop.sh` needs `python3`: it names the guest's group to `cvd`, which refuses to choose when the host knows several.
 - One instance per host: the adapter uses Cuttlefish's first Ethernet tap (`cvd-etap-01`), and the guest
   dials port 9300.
 

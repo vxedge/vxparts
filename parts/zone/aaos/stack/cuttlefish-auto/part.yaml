@@ -14,4 +14,4 @@ annotations:
   aosp-branch: aosp-android-latest-release
   aosp-build-id: "16644040"
   aosp-target: aosp_cf_x86_64_auto-userdebug
-  cuttlefish-base: "1.57.13"
+  cuttlefish-base: "1.60.2"
