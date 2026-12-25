@@ -30,6 +30,10 @@ Two builds in the pinned container produce the same `vmlinuz` sha256. The publis
 digest is recorded in the vxparts changelog and FACTS. The published image still has Zephyr v4.5.0;
 the recipe's v4.5.1 is not published yet.
 
+Checked on 2026-12-25 with the v4.5.1 recipe: two builds gave the same `vmlinuz`
+(`fecd494cc93b0033ca6cd05421ea3cc8bdb8c7fb6c9e61c8d1450e5e19d0e1ac`). On the microvm machine with user
+networking it booted and echoed 80 of 80 UDP datagrams, once under KVM and once under TCG.
+
 ## Build
 
 ```

@@ -25,6 +25,12 @@ vxedge flow probes. It is a probe guest, not an ECU application.
 
 ## Verified
 
+The v4.5.1 recipe, on 2026-12-25 with QEMU user networking and the arguments `qemu-mcu` passes: the firmware took its
+address and MAC and echoed 80 of 80 UDP datagrams (20 at each of 62, 63, 64 and 66 bytes). Two builds gave the same
+`firmware.elf` (`7646e4ab397629bd3b2fc158cc102052d0ca163259e9937dda4c82b7f5f8adb1`).
+
+The published v4.5.0 firmware:
+
 - **Probes:** under `qemu-system-arm -M mps2-an385` with QEMU user networking and the semihosting command line
   `qemu-mcu` passes, the published `agent/probe/app/vxprobe` 0.2.0 sent 20 probes at each of four payload sizes
   (62, 63, 64 and 66 bytes) and got 80 of 80 replies.
