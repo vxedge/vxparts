@@ -19,10 +19,9 @@ flow checks use.
 
 ## Published
 
-- `ghcr.io/vxedge/parts/agent/probe/app/vxprobe:0.2.0` (vxagents v0.2.0), `sha256:860dc44caff3553f19e932ec7af181ca0f265340abb0c0f1e722794a3468bfd1`
+- `ghcr.io/vxedge/parts/agent/probe/app/vxprobe:0.3.0` (vxagents v0.3.0), `sha256:f0953d5bbf15f9f36cc6f93d1768ad07445386332a4483228bf8e0f434bea13a`
+- `0.2.0` (vxagents v0.2.0), `sha256:860dc44caff3553f19e932ec7af181ca0f265340abb0c0f1e722794a3468bfd1`
 - `0.1.1` (vxagents v0.1.1), `sha256:b3f22650146dcae004589d311fcd8f231bd2e058f8cb50a7d2a766519210fd6d`
-
-0.3.0 is not published yet.
 
 ## Build and publish
 

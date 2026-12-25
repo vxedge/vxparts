@@ -14,8 +14,9 @@ that repo; this part owns the published image. Its `upstream` pin is the Debian 
 
 The image's entrypoint is `vxota`, so a placed service runs it as `vxota serve --artifacts-dir ... --listen ...`.
 
-Published as `ghcr.io/vxedge/parts/svc/ota/app/vxota:0.1.1`,
-`sha256:38dc26f33a08dc0af3085e86caa07eb697559200d52c12e3730a7cd2e78e213d`. 0.1.2 is not published yet.
+Published as `ghcr.io/vxedge/parts/svc/ota/app/vxota:0.1.2`,
+`sha256:f1f69d7f69e475a6002d1de7d18f44b0bd08253d2b1da74bdd2d04f0630691af`. The previous image is `0.1.1`,
+`sha256:38dc26f33a08dc0af3085e86caa07eb697559200d52c12e3730a7cd2e78e213d`.
 
 ## Build and publish
 

@@ -54,9 +54,12 @@ distributed.
 
 ## Published
 
-`ghcr.io/vxedge/parts/gw/ran/os/ueransim:0.1.0`, `sha256:39393bb1982f57f4c3b14ff743baea810868b089d7ceda633b85026817fe066a`,
-with UERANSIM v3.2.7 and vxprobe 0.2.3. The recipe now bundles vxprobe 0.3.0, for 0.1.1, which is not published yet.
+`ghcr.io/vxedge/parts/gw/ran/os/ueransim:0.1.1`, `sha256:c607a999822289cb01113a12a5d8a3ce0e4f226eb56a365dc92b003ceeeccbe8`,
+with UERANSIM v3.2.7 and vxprobe 0.3.0. It has not been run against a 5G core yet.
 
-Verified 2026-11-13 before publishing: vxedge's `fiveg_podman` integration test, pointed at both
+The previous image is `0.1.0`, `sha256:39393bb1982f57f4c3b14ff743baea810868b089d7ceda633b85026817fe066a`,
+with UERANSIM v3.2.7 and vxprobe 0.2.3.
+
+Verified 2026-11-13 before publishing 0.1.0: vxedge's `fiveg_podman` integration test, pointed at both
 0.1.0 images, brought up the core and RAN pods, attached both UEs (each got a PDU-session address)
 and started `vxprobe` inside each UE's pod, then tore everything down.

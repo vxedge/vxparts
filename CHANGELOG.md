@@ -16,11 +16,15 @@ All notable changes to this project will be documented in this file. Format foll
 
 - `agent/probe/app/vxprobe` and `agent/load/app/vxtraffic` package the vxagents v0.3.0 release (they were on v0.2.0 and
   v0.2.3), and `gw/ran/os/ueransim` bundles its `vxprobe` (it was v0.2.3). Flags, series and output are unchanged from
-  v0.2.3; the release has the `serde_json` fixes for RUSTSEC-2026-0649, -0650 and -0659. Not published yet: the
-  published images still carry the earlier releases.
+  v0.2.3; the release has the `serde_json` fixes for RUSTSEC-2026-0649, -0650 and -0659. Published as
+  `ghcr.io/vxedge/parts/agent/probe/app/vxprobe:0.3.0`, `sha256:f0953d5bbf15f9f36cc6f93d1768ad07445386332a4483228bf8e0f434bea13a`;
+  `ghcr.io/vxedge/parts/agent/load/app/vxtraffic:0.3.0`, `sha256:398cc89146148daac1ee28ebb7d494fdb6ca96f5dbb9ef4d583a3c70a71d312d`;
+  and `ghcr.io/vxedge/parts/gw/ran/os/ueransim:0.1.1`, `sha256:c607a999822289cb01113a12a5d8a3ce0e4f226eb56a365dc92b003ceeeccbe8`,
+  which has not been run against a 5G core yet.
 - `svc/ota/app/vxota` packages the vxota v0.1.2 release (it was v0.1.1): `--version` names the build profile, and
   `tokio` has the fix for RUSTSEC-2026-0386. Key and metadata formats are unchanged. Its stage script is
-  `stage-release.sh`, the name CI runs before a build check. Not published yet.
+  `stage-release.sh`, the name CI runs before a build check. Published as `ghcr.io/vxedge/parts/svc/ota/app/vxota:0.1.2`,
+  `sha256:f1f69d7f69e475a6002d1de7d18f44b0bd08253d2b1da74bdd2d04f0630691af`.
 - The publish workflow lists `vxprobe`, `vxtraffic` and `vxota`. Publishing stays manual.
 - `hpc/ad/app/executorch-perception` pins `filelock` 4.3.3 (it was 4.2.9), which has the fixes for 30 published
   advisories. No other package changes, and the exported models keep their sha256. Not published: 0.1.0 still

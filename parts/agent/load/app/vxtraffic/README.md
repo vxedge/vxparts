@@ -17,11 +17,10 @@ The traffic generator an experiment runs as competing load: `vxtraffic --target 
 
 ## Published
 
-- `ghcr.io/vxedge/parts/agent/load/app/vxtraffic:0.2.3` (vxagents v0.2.3), `sha256:dc1063fbfcb648b4f3afb9ff10a6eb86aaf23b9e02c0594f039cd798ab57ff35`
+- `ghcr.io/vxedge/parts/agent/load/app/vxtraffic:0.3.0` (vxagents v0.3.0), `sha256:398cc89146148daac1ee28ebb7d494fdb6ca96f5dbb9ef4d583a3c70a71d312d`
+- `0.2.3` (vxagents v0.2.3), `sha256:dc1063fbfcb648b4f3afb9ff10a6eb86aaf23b9e02c0594f039cd798ab57ff35`
 - `0.2.0` (vxagents v0.2.0), `sha256:77956df1c4a4781d513a3d4e388fe91147bf5bc460aac59419da605370d81858`
 - `0.1.1` (vxagents v0.1.1), `sha256:be310378c1f330969072669fb24a991b26c2a991dc02f23c81056c8fc98f2c3c`
-
-0.3.0 is not published yet.
 
 ## Build and publish
 
