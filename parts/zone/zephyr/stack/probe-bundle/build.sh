@@ -15,8 +15,8 @@ OUT="$(realpath -m "${1:-$PART_DIR/bundle}")"
 VXPARTS_ROOT="$(cd "$PART_DIR/../../../../.." && pwd)"
 
 CI_IMAGE="ghcr.io/zephyrproject-rtos/ci@sha256:a153979984288133a478adc0bfe1081d2e1c77c2db62e9f9e48a143090913788"
-ZEPHYR_TAG="v4.5.0"
-ZEPHYR_SHA="41d10b59730406bbab4ca9f1fbbe9e96aafb4966"
+ZEPHYR_TAG="v4.5.1"
+ZEPHYR_SHA="4e66dbffab0d56bca34990519c5d1cdcc98dcf36"
 
 command -v podman >/dev/null || { echo "error: podman not found" >&2; exit 1; }
 WORK="$(mktemp -d)"

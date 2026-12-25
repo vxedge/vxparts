@@ -6,7 +6,7 @@ and answers the vxedge flow probes. It is a probe guest, not an ECU application.
 
 ## What it is
 
-- Zephyr v4.5.0, SDK 1.0.1, board `qemu_x86` (32-bit, single Multiboot ELF), built in a CI
+- Zephyr v4.5.1, SDK 1.0.1, board `qemu_x86` (32-bit, single Multiboot ELF), built in a CI
   container pinned by digest. `build.sh` documents the pin.
 - Backend: `qemu-microvm` only. Cloud Hypervisor and containers are not supported.
 - Network: the application reads the MAC from the virtio-net device config and sets it as
@@ -27,7 +27,12 @@ and answers the vxedge flow probes. It is a probe guest, not an ECU application.
 ## Reproducibility
 
 Two builds in the pinned container produce the same `vmlinuz` sha256. The published
-digest is recorded in the vxparts changelog and FACTS.
+digest is recorded in the vxparts changelog and FACTS. The published image still has Zephyr v4.5.0;
+the recipe's v4.5.1 is not published yet.
+
+Checked on 2026-12-25 with the v4.5.1 recipe: two builds gave the same `vmlinuz`
+(`fecd494cc93b0033ca6cd05421ea3cc8bdb8c7fb6c9e61c8d1450e5e19d0e1ac`). On the microvm machine with user
+networking it booted and echoed 80 of 80 UDP datagrams, once under KVM and once under TCG.
 
 ## Build
 

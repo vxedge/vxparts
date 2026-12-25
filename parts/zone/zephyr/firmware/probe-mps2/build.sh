@@ -17,8 +17,8 @@ VXPARTS_ROOT="$(cd "$PART_DIR/../../../../.." && pwd)"
 
 BASE_IMAGE="docker.io/library/debian@sha256:9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6"
 SNAPSHOT="20261101T000000Z"
-ZEPHYR_TAG="v4.5.0"
-ZEPHYR_SHA="41d10b59730406bbab4ca9f1fbbe9e96aafb4966"
+ZEPHYR_TAG="v4.5.1"
+ZEPHYR_SHA="4e66dbffab0d56bca34990519c5d1cdcc98dcf36"
 # The revisions Zephyr's own west.yml pins at $ZEPHYR_TAG.
 CMSIS_SHA="512cc7e895e8491696b61f7ba8066b4a182569b8"
 CMSIS6_SHA="1c1840af7a7e757d6e2fec3ddb0e5ce0dfcc93c8"
