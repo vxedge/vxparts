@@ -5,8 +5,8 @@ Eclipse S-CORE communication, the `mw::com` middleware and its LoLa shared-memor
 
 ## What it is
 
-- [eclipse-score/communication](https://github.com/eclipse-score/communication) v0.6.0, commit
-  `c5efd74`, Apache-2.0. Built from source with Bazel inside the devcontainer image that release
+- [eclipse-score/communication](https://github.com/eclipse-score/communication) v0.7.0, commit
+  `e4fba93`, Apache-2.0. Built from source with Bazel inside the devcontainer image that release
   pins, `ghcr.io/eclipse-score/devcontainer` by digest. The build checks the clone against the
   release commit. Upstream's `LICENSE` and `NOTICE` travel in the image under
   `/opt/vxlola/score-communication/`.
@@ -50,11 +50,13 @@ The sample type holds up to 1 MiB, with 16 slots, so `/dev/shm` needs about 20 M
 
 ## Published
 
+The published image still has communication v0.6.0; the recipe's v0.7.0 is not published yet.
+
 `ghcr.io/vxedge/parts/hpc/ad/middleware/score-com:0.1.0`, `sha256:6155f2f8b1106e865568e322115d3d6ecf1581953a419822b6d623976b415674`.
 
 ## Verified 2026-11-13
 
-The published image ran its sweep (64 B to 1 MiB, 10000 samples per size at 1 kHz) three times
+The published image (v0.6.0) ran its sweep (64 B to 1 MiB, 10000 samples per size at 1 kHz) three times
 idle and three times beside memory-bandwidth load on other cores: every run completed, with the
 receiver reporting the size the sender set.
 

@@ -5,4 +5,4 @@ annotations:
   backend: qemu-mcu
   arch: armv7m
   machine: mps2-an385
-  zephyr: v4.5.0
+  zephyr: v4.5.1

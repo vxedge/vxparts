@@ -6,7 +6,7 @@ vxedge flow probes. It is a probe guest, not an ECU application.
 
 ## What it is
 
-- **Software:** Zephyr v4.5.0, board `mps2/an385`, with Zephyr's `smsc911x` Ethernet driver and its socket
+- **Software:** Zephyr v4.5.1, board `mps2/an385`, with Zephyr's `smsc911x` Ethernet driver and its socket
   API. Apache-2.0.
 - **Address:** `vx.ip=<cidr>` and `vx.node=<id>` come from the semihosting command line (`SYS_GET_CMDLINE`),
   which is how `qemu-mcu` passes them. The driver takes the MAC QEMU gave the NIC, so vxedge's per-node MAC
@@ -34,6 +34,8 @@ vxedge flow probes. It is a probe guest, not an ECU application.
 
 ## Published
 
+The published firmware still has Zephyr v4.5.0; the recipe's v4.5.1 is not published yet.
+
 `ghcr.io/vxedge/parts/zone/zephyr/firmware/probe-mps2:0.1.1`, `sha256:3114361b2c184d5a0f58512147135007178e6f131d5def5fdf344dd77eb54156`. 0.1.1 is 0.1.0's payload byte for byte, with `org.vxedge.reflector: udp/9800` declared.
 
 ## Build
@@ -44,7 +46,7 @@ vxedge flow probes. It is a probe guest, not an ECU application.
 
 Needs only Podman. The build runs in `debian:trixie` pinned by digest, with the Arm GNU toolchain and Zephyr's
 host tools from `snapshot.debian.org` at a fixed date. It uses no west: Zephyr and the two modules a Cortex-M3
-build needs (`cmsis`, `cmsis_6`) are cloned at the commits Zephyr v4.5.0's `west.yml` pins, and the build
+build needs (`cmsis`, `cmsis_6`) are cloned at the commits Zephyr v4.5.1's `west.yml` pins, and the build
 refuses any other commit. `meta.json` records all of these and the toolchain.
 
 ## Publish

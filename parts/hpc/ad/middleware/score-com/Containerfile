@@ -1,12 +1,12 @@
 # hpc/ad/middleware/score-com: Eclipse S-CORE communication (mw::com, the LoLa shared-memory binding)
-# v0.6.0, with vxlola, this part's one-way latency tool. Upstream publishes no runtime image, so the
-# build runs Bazel inside the devcontainer image communication v0.6.0 pins, by digest, and the
+# v0.7.0, with vxlola, this part's one-way latency tool. Upstream publishes no runtime image, so the
+# build runs Bazel inside the devcontainer image communication v0.7.0 pins, by digest, and the
 # clone is checked against the release commit. src/ is copied into the checkout as
 # score/mw/com/vxlola, so it builds against mw::com as an in-tree package.
 FROM ghcr.io/eclipse-score/devcontainer@sha256:286f6d42c5c27ca66daf908b0f1c0a5e4f0d077a38a8611fe42753e4884335c1 AS build
 ENV HOME=/tmp/home
-RUN git clone --depth 1 --branch v0.6.0 https://github.com/eclipse-score/communication /src \
-    && test "$(git -C /src rev-parse HEAD)" = c5efd74f64c42ea3c60e19a1a3d5456a47ed1115
+RUN git clone --depth 1 --branch v0.7.0 https://github.com/eclipse-score/communication /src \
+    && test "$(git -C /src rev-parse HEAD)" = e4fba937dbd9882455b42da53c331221581138e2
 COPY src/BUILD src/vxlola.cpp /src/score/mw/com/vxlola/
 RUN cd /src && bazel --output_user_root=/tmp/bazel build -c opt --spawn_strategy=local \
         --jobs="$(nproc)" //score/mw/com/vxlola:vxlola \
