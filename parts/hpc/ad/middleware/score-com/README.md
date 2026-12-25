@@ -50,20 +50,21 @@ The sample type holds up to 1 MiB, with 16 slots, so `/dev/shm` needs about 20 M
 
 ## Published
 
-The published image still has communication v0.6.0; the recipe's v0.7.0 is not published yet.
-
-`ghcr.io/vxedge/parts/hpc/ad/middleware/score-com:0.1.0`, `sha256:6155f2f8b1106e865568e322115d3d6ecf1581953a419822b6d623976b415674`.
+- communication v0.7.0: `ghcr.io/vxedge/parts/hpc/ad/middleware/score-com:0.2.0`,
+  `sha256:6f85bc08885a57b309db43c4f3c28b046abc8067630e03e6bb257b1c9a5d9d25`. Its sweep has not been run yet.
+- communication v0.6.0: `ghcr.io/vxedge/parts/hpc/ad/middleware/score-com:0.1.0`,
+  `sha256:6155f2f8b1106e865568e322115d3d6ecf1581953a419822b6d623976b415674`.
 
 ## Verified 2026-11-13
 
-The published image (v0.6.0) ran its sweep (64 B to 1 MiB, 10000 samples per size at 1 kHz) three times
+The 0.1.0 image (v0.6.0) ran its sweep (64 B to 1 MiB, 10000 samples per size at 1 kHz) three times
 idle and three times beside memory-bandwidth load on other cores: every run completed, with the
 receiver reporting the size the sender set.
 
 ## Build
 
 ```sh
-VXPARTS_NO_PUSH=1 ./scripts/publish/publish-container.sh parts/hpc/ad/middleware/score-com 0.1.0
+VXPARTS_NO_PUSH=1 ./scripts/publish/publish-container.sh parts/hpc/ad/middleware/score-com 0.2.0
 ```
 
 The Bazel step fetches GCC 15 and the rest of the toolchain on every build, which takes most of
