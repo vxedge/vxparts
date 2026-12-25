@@ -26,7 +26,9 @@ All notable changes to this project will be documented in this file. Format foll
   `stage-release.sh`, the name CI runs before a build check. Published as `ghcr.io/vxedge/parts/svc/ota/app/vxota:0.1.2`,
   `sha256:f1f69d7f69e475a6002d1de7d18f44b0bd08253d2b1da74bdd2d04f0630691af`.
 - `hpc/ad/middleware/score-com` builds Eclipse S-CORE communication v0.7.0 (it was v0.6.0), the version S-CORE 1.0.0
-  carries. The devcontainer image it pins is unchanged. Not published: 0.1.0 still has v0.6.0.
+  carries. The devcontainer image it pins is unchanged. Published as
+  `ghcr.io/vxedge/parts/hpc/ad/middleware/score-com:0.2.0`,
+  `sha256:6f85bc08885a57b309db43c4f3c28b046abc8067630e03e6bb257b1c9a5d9d25`; its latency sweep has not been run yet.
 - `zone/zephyr/firmware/probe-mps2` and `zone/zephyr/stack/probe-bundle` build Zephyr v4.5.1 (they were on v4.5.0),
   upstream's bugfix release, which lists security fixes whose details are still under embargo. The CMSIS modules
   and the SDK are unchanged. Not published: the published images still have v4.5.0.
