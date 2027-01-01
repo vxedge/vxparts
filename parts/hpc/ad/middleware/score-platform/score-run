@@ -26,6 +26,9 @@ check() {
 # The commands and environment of showcases/configs/diagnostics.score.json, without its check and
 # its shutdown. Either process ending ends the container, so a crash is visible from outside.
 diagnostics() {
+  # The adapter finds ECUs by a broadcast to 255.255.255.255, which a network without a default route
+  # refuses. DOIP_DEVICE names the interface to send it on; that needs NET_ADMIN.
+  if [ -n "${DOIP_DEVICE:-}" ]; then ip route replace 255.255.255.255/32 dev "$DOIP_DEVICE" || exit 1; fi
   mkdir -p /data/diagnostics/flash /data/diagnostics/storage
   export CDA_CONFIG_FILE="${CDA_CONFIG_FILE:-/showcases/data/diagnostics/opensovd-cda.toml}"
   /usr/bin/diagnostics/opensovd-cda "$@" & cda=$!

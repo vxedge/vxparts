@@ -1,0 +1,58 @@
+{
+ "mappings": [
+  {
+   "cycle_time_ms": 100,
+   "datatype": "float",
+   "direction": "datapoint",
+   "field": "value",
+   "instance": "front_vehicle",
+   "max": null,
+   "member": "speed",
+   "min": 0,
+   "offset": 0,
+   "required_quality": "valid",
+   "scale": 3.6,
+   "service": "VehicleDynamicsService",
+   "signal_id": 42,
+   "unit": "km/h",
+   "vss_path": "Vehicle.Speed"
+  },
+  {
+   "cycle_time_ms": 100,
+   "datatype": "float",
+   "direction": "actuator",
+   "field": "value",
+   "instance": "cabin_climate_actuator",
+   "max": 28,
+   "member": "driver_temperature_target",
+   "min": 16,
+   "offset": 0,
+   "required_quality": "valid",
+   "scale": 1,
+   "service": "CabinClimateService",
+   "signal_id": 45,
+   "unit": "celsius",
+   "vss_path": "Vehicle.Cabin.HVAC.Station.Row1.Driver.Temperature"
+  },
+  {
+   "cycle_time_ms": 100,
+   "datatype": "float",
+   "direction": "datapoint",
+   "field": "value",
+   "instance": "cabin_climate",
+   "max": 28,
+   "member": "driver_temperature",
+   "min": 16,
+   "offset": 0,
+   "required_quality": "valid",
+   "scale": 1,
+   "service": "CabinClimateService",
+   "signal_id": 45,
+   "unit": "celsius",
+   "vss_path": "Vehicle.Cabin.HVAC.Station.Row1.Driver.Temperature"
+  }
+ ],
+ "provider_name": "mw_com_provider",
+ "queue_capacity": 256,
+ "stale_after_ms": 1000
+}
